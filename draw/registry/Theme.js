@@ -74,8 +74,14 @@ const Theme = {
             stroke: var(--icon-color, var(--outer, #00bb66)); 
         }
 
-        .icon { }
-        .link { stroke: var(--link-color, ${palette.link}); stroke-width: 10; }
+        .icon { fill: none; }
+        .link { 
+            fill: none; 
+            stroke: var(--link-color, ${palette.link}); 
+            stroke-width: 10; 
+        }
+
+        .waypoint { fill: none; stroke: var(--icon-color, ${palette.icon}); stroke-dasharray: 2 2; }
         
         .zone { rx: 6px; stroke: ${palette.zone}; stroke-width: 3; fill: ${palette.zone}; fill-opacity: 0.3; }
         .zoneActive { rx: 6px; stroke: ${palette.zoneActive}; stroke-width: 3; fill: ${palette.zoneActive}; fill-opacity: 0.3; }
@@ -101,6 +107,7 @@ const Theme = {
             text-anchor: middle;
             font-family: monospace;
         }
+        .handle-debug { fill: ${palette.background}; stroke: #d84315; stroke-width: 2; opacity: 1; }
     `,
     animations: Object.values(Animations).join('\n'),
     defs: ``

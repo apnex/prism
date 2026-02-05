@@ -24,11 +24,11 @@ const routerDataplane = new RouterDataplane(routerEngine);
 app.api.state = model; 
 model.resolveL2 = () => compiler.resolve();
 
-// Seed Initial State (The UI Dock - REFACTORED)
+// Seed Initial State: Hilbert Curve Test Scenario
 function seedUI() {
-    console.log('[ SERVER ] Seeding Styles and UI Dock...');
+    console.log('[ SERVER ] Seeding Hilbert Curve Scenario...');
     
-    // 0. Seed Global Styles from Theme.js
+    // 0. Seed Global Styles
     model.entity.style.create({
         id: 'style-global',
         palette: Theme.palette,
@@ -36,43 +36,40 @@ function seedUI() {
         animations: Theme.animations
     });
 
-    const infraIcons = [ 'host', 'server', 'loadbalancer', 'firewall', 'vxlan', 'router' ];
-    
-    // 1. Create Layout (Centered at 180, 30 to match original 0-360 span)
-    const hubId = model.entity.layout.create({
-        type: 'stack-h',
-        pos: { x: 180, y: 30 },
-        config: { columns: 6, gap: 60, anchor: 'center' },
-        tags: { system: true, role: 'dock' }
+    // 1. Create 4x4 Grid Layout
+    const gridId = model.entity.layout.create({
+        type: 'grid',
+        pos: { x: 400, y: 400 },
+        config: { columns: 4, rows: 4, gap: 60, anchor: 'center' }
     });
 
-    // 2. Create and Join Nodes
-    const nodeIds = [];
-    infraIcons.forEach(type => {
+    // 2. Create 16 Waypoint Nodes
+    const wpIds = [];
+    for (let i = 0; i < 16; i++) {
         const id = model.entity.node.create({
-            type,
+            type: 'waypoint',
             pos: { x: 0, y: 0 },
-            tags: { button: true, dock: 'infra' }
+            tags: { label: `H-${i}` }
         });
-        model.entity.layout.addMember(hubId, id);
-        nodeIds.push(id);
-    });
+        model.entity.layout.addMember(gridId, id);
+        wpIds.push(id);
+    }
 
-    // 3. Create Node-Anchored Group (Orange Panel)
-    model.entity.group.create({
-        members: nodeIds,
-        tags: { label: 'Infra Dock Group' }
-    });
+    // 3. Hilbert Curve Sequence (row-major indices)
+    // Sequence: (0,0)->(1,0)->(1,1)->(0,1)->(0,2)->(0,3)->(1,3)->(1,2)->(2,2)->(2,3)->(3,3)->(3,2)->(3,1)->(2,1)->(2,0)->(3,0)
+    // Row-major index = r*4 + c
+    // (0,0)->0, (1,0)->1, (1,1)->5, (0,1)->4, (0,2)->8, (0,3)->12, (1,3)->13, (1,2)->9, (2,2)->10, (2,3)->14, (3,3)->15, (3,2)->11, (3,1)->7, (2,1)->6, (2,0)->2, (3,0)->3
+    const hilbertSequence = [0, 1, 5, 4, 8, 12, 13, 9, 10, 14, 15, 11, 7, 6, 2, 3].map(idx => wpIds[idx]);
 
-    // 4. Create Layout-Relative Zone (Grey Panel)
-    model.entity.zone.create({
-        type: 'panel',
-        layout: hubId,
-        cells: [0, 1, 2, 3, 4, 5],
-        class: 'panel',
-        tags: { enable: false, dock: 'infra' }
+    // 4. Create the Hilbert Route
+    model.entity.route.create({
+        src: hilbertSequence[0],
+        dst: hilbertSequence[15],
+        hops: hilbertSequence.slice(1, 15),
+        config: { radius: 21, close: false, debug: true }
     });
 }
+
 
 // System Events
 app.api.on('system:reload', () => {
@@ -166,7 +163,7 @@ app.api.listen(4041, () => {
 });
 
 // Emitter Reflection: Broadcast L1 Semantic Deltas to the Network
-const entityTypes = ['point', 'node', 'link', 'zone', 'layout', 'group', 'style'];
+const entityTypes = ['point', 'node', 'link', 'zone', 'layout', 'group', 'style', 'route'];
 entityTypes.forEach(kind => {
 	engine.emitter.on(kind, (action, entity) => {
 		console.log(`[ REFLECT ]: ${action} ${kind} ${entity.id}`);

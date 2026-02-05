@@ -11,6 +11,7 @@ class L2Model {
             templates: {},
             nodes: {},
             links: {},
+            routes: {},
             zones: {},
             groups: {},
             anchors: {}
@@ -41,6 +42,7 @@ class L2Model {
         if (l2Frame.templates) this.state.templates = l2Frame.templates;
         if (l2Frame.nodes) l2Frame.nodes.forEach(n => this.state.nodes[n.id] = n);
         if (l2Frame.links) l2Frame.links.forEach(l => this.state.links[l.id] = l);
+        if (l2Frame.routes) l2Frame.routes.forEach(r => this.state.routes[r.id] = r);
         if (l2Frame.zones) l2Frame.zones.forEach(z => this.state.zones[z.id] = z);
         if (l2Frame.groups) l2Frame.groups.forEach(g => this.state.groups[g.id] = g);
         if (l2Frame.anchors) l2Frame.anchors.forEach(a => this.state.anchors[a.id] = a);

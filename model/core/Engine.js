@@ -7,6 +7,7 @@ import ZoneFactory from '../factories/ZoneFactory.js';
 import LayoutFactory from '../factories/LayoutFactory.js';
 import GroupFactory from '../factories/GroupFactory.js';
 import StyleFactory from '../factories/StyleFactory.js';
+import RouteFactory from '../factories/RouteFactory.js';
 import ModelEmitter from './ModelEmitter.js';
 
 // ENGINE instantiates/assembles the model and its factories + triggers
@@ -26,6 +27,7 @@ class Engine {
 		this.initFactory('layout', LayoutFactory);
 		this.initFactory('group', GroupFactory);
 		this.initFactory('style', StyleFactory);
+		this.initFactory('route', RouteFactory);
 	}
 	initFactory(name, factory) {
 		this.model.create(name,

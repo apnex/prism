@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRISM v2 | Blueprints Library</title>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --panel: #141417;
+            --border: #2a2a2e;
+            --text: #e1e1e6;
+            --accent: #4caf50;
+            --fill: #0a0a0c;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.02em;
+            color: var(--accent);
+        }
+
+        .header p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        #library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .cert-container {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: border-color 0.2s;
+        }
+
+        .cert-container:hover {
+            border-color: #444;
+        }
+
+        .canvas {
+            width: 240px;
+            height: 240px;
+            background-image: 
+                linear-gradient(to right, #1a1a1e 1px, transparent 1px),
+                linear-gradient(to bottom, #1a1a1e 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: 1px solid #1a1a1e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        svg { width: 100%; height: 100%; overflow: visible; color: var(--accent); }
+
+        .solid { fill: currentColor; stroke: currentColor; stroke-width: 0.2; }
+        .hollow { fill: var(--fill); stroke: currentColor; }
+
+        .label { font-weight: bold; font-size: 1rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .spec { color: #666; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>PRISM v2 Blueprints Library</h1>
+        <p>Live Registry Mirror | High-Fidelity Validation (r:70)</p>
+    </div>
+
+    <div id="library-grid">
+        <!-- Dynamic Content Injected Here -->
+    </div>
+
+    <script type="module">
+        import BlueprintsRegistry from './registry/BlueprintsRegistry.js';
+
+        const grid = document.getElementById('library-grid');
+
+        const compileCommands = (commands) => {
+            if (!commands) return null;
+            return commands.map(cmd => {
+                const [type, ...args] = cmd;
+                return `${type}${args.join(' ')}`;
+            }).join(' ');
+        };
+
+        const renderComponent = (comp) => {
+            if (comp.id === 'outline') return ''; // Suppress registry boundary for library view
+            const type = comp.type.includes(':') ? comp.type.split(':')[1] : comp.type;
+            const config = comp.config || {};
+            
+            if (type === 'group' && comp.components) {
+                return `<g id="${comp.id}">${comp.components.map(renderComponent).join('')}</g>`;
+            }
+
+            let attrs = '';
+            Object.entries(config).forEach(([k, v]) => {
+                if (k === 'style' && typeof v === 'object') {
+                    const s = Object.entries(v).map(([sk, sv]) => `${sk}:${sv}`).join(';');
+                    attrs += ` style="${s}"`;
+                } else {
+                    attrs += ` ${k}="${v}"`;
+                }
+            });
+
+            if (comp.commands) {
+                attrs += ` d="${compileCommands(comp.commands)}"`;
+            }
+            
+            if (comp.transform) {
+                attrs += ` transform="${comp.transform}"`;
+            }
+
+            return `<${type}${attrs} />`;
+        };
+
+        BlueprintsRegistry.blueprints.forEach((blueprint, index) => {
+            const container = document.createElement('div');
+            container.className = 'cert-container';
+            
+            const componentsMarkup = blueprint.components.map(renderComponent).join('\n');
+            
+            // Note: We force the boundary to r:70 for the library look
+            // but we use the blueprint's actual component data
+            container.innerHTML = `
+                <div class="label">[${(index+1).toString().padStart(2, '0')}] ${blueprint.id}</div>
+                <div class="canvas">
+                    <svg viewBox="-80 -80 160 160">
+                        <circle class="hollow" r="70" style="stroke-width: 7;" />
+                        <g>${componentsMarkup}</g>
+                    </svg>
+                </div>
+                <div class="spec">
+                    Atomics: ${blueprint.components.length} | 
+                    Boundary: ${blueprint.boundary.type} r:${blueprint.boundary.r}
+                </div>
+            `;
+            
+            grid.appendChild(container);
+        });
+    </script>
+</body>
+</html>

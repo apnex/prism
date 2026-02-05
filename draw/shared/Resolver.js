@@ -7,6 +7,7 @@ Stateless and decoupled from physical realization (SVG/DOM).
 
 import Blueprints from './Blueprints.js';
 import Animations from './Animations.js';
+import PathResolver from './PathResolver.js';
 
 class Resolver {
     constructor(config = {}) {
@@ -17,28 +18,68 @@ class Resolver {
         }, config);
     }
 
+    snap(val) {
+        return Math.round(val);
+    }
+
+    snapPos(pos) {
+        return { x: this.snap(pos.x), y: this.snap(pos.y) };
+    }
+
     /**
-     * PASS 1: RESOLVE (L1 -> L2/L3)
-     * Transforms raw model entities into geometric coordinates and symbolic templates.
-     * @param {Object} model - The L1 Model instance or state dump.
+     * Converts a Command Array into an SVG Path string.
+     */
+    compileCommands(commands) {
+        if (!commands) return null;
+        return commands.map(cmd => {
+            const [type, ...args] = cmd;
+            return `${type}${args.join(' ')}`;
+        }).join(' ');
+    }
+
+    /**
+     * PASS 2: RESOLVE (L2 -> L3)
+     * Transforms Symbolic IR into Absolute Spatial IR.
+     * @param {Object} model - The L1 Semantic Model (for layouts).
+     * @param {Object} l2ir - The L2 Symbolic IR (from L2Compiler).
      * @returns {Object} resolvedState - Geometric IR.
      */
-    resolve(model) {
+    resolve(model, l2ir) {
         console.log('[ RESOLVER ] Resolving Spatial IR...');
         const state = {
             templates: {},
             nodes: [],
             links: [],
+            routes: [],
             zones: [],
             groups: [],
             anchors: []
         };
 
+        // 1. Compile Template Commands
+        if (l2ir.templates) {
+            Object.keys(l2ir.templates).forEach(tId => {
+                const template = l2ir.templates[tId];
+                state.templates[tId] = {
+                    id: template.id,
+                    scale: template.scale || 1.0,
+                    atomics: template.atomics.map(atomic => {
+                        const resolvedAtomic = Object.assign({}, atomic);
+                        if (atomic.commands) {
+                            resolvedAtomic.d = this.compileCommands(atomic.commands);
+                            delete resolvedAtomic.commands;
+                        }
+                        return resolvedAtomic;
+                    })
+                };
+            });
+        }
+
         const getEntities = (kind) => (typeof model.get === 'function') ? model.get(kind) : (model[kind] || []);
 
         const layouts = getEntities('layout');
-        const nodes = getEntities('node');
         const links = getEntities('link');
+        const routes = getEntities('route');
         const zones = getEntities('zone');
         const groups = getEntities('group');
 
@@ -50,7 +91,7 @@ class Resolver {
         let currentPulse = 0;
         const stagger = 0.05 * this.config.metabolism; // 50ms base stagger
 
-        // 1. Identify Root Layouts
+        // 2. Identify Root Layouts
         const allMembers = new Set();
         layouts.forEach(l => {
             if (l.members) {
@@ -62,27 +103,27 @@ class Resolver {
         
         const roots = layouts.filter(l => !allMembers.has(l.id));
 
-        // 2. Recursively resolve layouts
+        // 3. Recursively resolve layouts
         roots.forEach(root => {
             this.resolveLayoutRecursive(root, { x: 0, y: 0 }, layouts, layoutOverrides, state.anchors, 0, cellRegistry);
         });
 
-        // 3. Resolve Zones
+        // 4. Resolve Zones
         zones.forEach((zone, i) => {
             let box = null;
             try {
                 if (zone.layout && cellRegistry[zone.layout]) {
                     const layout = layouts.find(l => l.id === zone.layout);
                     const gap = layout && layout.config && layout.config.gap ? layout.config.gap : this.config.gridScale;
-                    const dynamicPadding = gap / 2;
+                    const dynamicPadding = this.snap(gap / 2);
                     const targetCells = zone.cells || [];
                     const points = targetCells.map(idx => cellRegistry[zone.layout][idx]).filter(p => p !== undefined);
                     
                     if (points.length > 0) {
-                        const minX = Math.min(...points.map(p => p.x)) - dynamicPadding;
-                        const minY = Math.min(...points.map(p => p.y)) - dynamicPadding;
-                        const maxX = Math.max(...points.map(p => p.x)) + dynamicPadding;
-                        const maxY = Math.max(...points.map(p => p.y)) + dynamicPadding;
+                        const minX = this.snap(Math.min(...points.map(p => p.x)) - dynamicPadding);
+                        const minY = this.snap(Math.min(...points.map(p => p.y)) - dynamicPadding);
+                        const maxX = this.snap(Math.max(...points.map(p => p.x)) + dynamicPadding);
+                        const maxY = this.snap(Math.max(...points.map(p => p.y)) + dynamicPadding);
                         box = { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
                     }
                 } 
@@ -91,8 +132,8 @@ class Resolver {
                 }
 
                 if (box) {
-                    const centerX = box.x + (box.width / 2);
-                    const centerY = box.y + (box.height / 2);
+                    const centerX = this.snap(box.x + (box.width / 2));
+                    const centerY = this.snap(box.y + (box.height / 2));
                     state.zones.push({
                         id: zone.id,
                         type: zone.type,
@@ -111,47 +152,55 @@ class Resolver {
         });
         currentPulse += 0.2 * this.config.metabolism;
 
-        // 4. Resolve Nodes & Extract Templates
-        nodes.forEach((node, i) => {
-            const pos = layoutOverrides[node.id] || node.pos;
-            const type = node.type;
-            const templateId = type; 
-            if (Blueprints[type] && !state.templates[type]) {
-                state.templates[type] = Blueprints[type];
-            }
+        // 5. Resolve Nodes (L2 -> L3 Absolute Snap)
+        const nodes = getEntities('node');
+        Object.keys(l2ir.nodes).forEach((nodeId, i) => {
+            const l2node = l2ir.nodes[nodeId];
+            const node = nodes.find(n => n.id === nodeId);
+            const rawPos = layoutOverrides[nodeId] || (node ? node.pos : { x: 0, y: 0 }); 
+            const absPos = this.snapPos(rawPos);
 
-            // Style Resolution (Kinetic Pulse Hardening V3)
+            // Style Resolution
             const style = {
                 '--icon-color': '',
                 '--status-color': ''
             };
             
-            if (node.tags) {
-                if (node.tags.color) style['--icon-color'] = node.tags.color;
-                if (node.tags.state === 'error') style['--status-color'] = '#f44336';
-                if (node.tags.state === 'ok') style['--status-color'] = '#4caf50';
-            }
+            const tags = l2node.tags || {};
+            if (tags.color) style['--icon-color'] = tags.color;
+            if (tags.state === 'error') style['--status-color'] = '#f44336';
+            if (tags.state === 'ok') style['--status-color'] = '#4caf50';
             
-            // Apply Kinetic Entrance
             style['animation'] = `fade-in ${0.4 * this.config.metabolism}s ease-out both`;
             style['animation-delay'] = `${(currentPulse + (i * stagger))}s`;
 
-            let cssClass = node.class || 'icon';
-            if (node.tags && node.tags.button) cssClass = 'icon button';
-            if (node.tags && node.tags.dock) cssClass = 'icon dock';
-
             const resolvedNode = {
-                id: node.id, type, templateId, x: pos.x, y: pos.y,
-                class: cssClass, style, tags: node.tags || {}
+                id: l2node.id,
+                type: l2node.type,
+                templateId: l2node.templateId,
+                x: absPos.x,
+                y: absPos.y,
+                class: 'icon',
+                style,
+                handles: {}
             };
 
-            // 4.1 Resolve Node Label (as sovereign IR object)
-            if (node.tags && node.tags.label) {
+            // Resolve Absolute Handles
+            Object.keys(l2node.handles).forEach(hId => {
+                const relHandle = l2node.handles[hId];
+                resolvedNode.handles[hId] = {
+                    x: absPos.x + relHandle.x,
+                    y: absPos.y + relHandle.y
+                };
+            });
+
+            // Resolve Label
+            if (tags.label) {
                 resolvedNode.label = {
-                    id: `${node.id}-label`,
-                    text: node.tags.label,
-                    x: pos.x,
-                    y: pos.y + 35,
+                    id: `${l2node.id}-label`,
+                    text: tags.label,
+                    x: absPos.x,
+                    y: this.snap(absPos.y + 35),
                     class: 'label',
                     style: {
                         'animation': style['animation'],
@@ -161,18 +210,18 @@ class Resolver {
             }
 
             state.nodes.push(resolvedNode);
-            resolvedNodes[node.id] = resolvedNode;
+            resolvedNodes[l2node.id] = resolvedNode;
         });
         currentPulse += 0.3 * this.config.metabolism;
 
-        // 5. Resolve Links
+        // 6. Resolve Links
         links.forEach((link, i) => {
             const srcNode = resolvedNodes[link.src];
             const dstNode = resolvedNodes[link.dst];
             
             if (srcNode && dstNode) {
                 const linkStyle = {
-                    'animation': `link-draw ${0.6 * this.config.metabolism}s ease-in both`,
+                    'animation': `link-unfurl ${0.6 * this.config.metabolism}s ease-in both`,
                     'animation-delay': `${(currentPulse + (i * stagger))}s`,
                     '--link-color': ''
                 };
@@ -181,16 +230,74 @@ class Resolver {
                     linkStyle['--link-color'] = link.tags.color;
                 }
 
+                // Default to center handle if exists, otherwise node center
+                const srcPos = srcNode.handles?.center || { x: srcNode.x, y: srcNode.y };
+                const dstPos = dstNode.handles?.center || { x: dstNode.x, y: dstNode.y };
+
                 state.links.push({
                     id: link.id,
-                    x1: srcNode.x, y1: srcNode.y, x2: dstNode.x, y2: dstNode.y,
+                    pathLength: 100,
+                    'stroke-dasharray': 100,
+                    'stroke-dashoffset': 100,
+                    x1: this.snap(srcPos.x), y1: this.snap(srcPos.y), 
+                    x2: this.snap(dstPos.x), y2: this.snap(dstPos.y),
                     class: link.class || 'link',
                     style: linkStyle
                 });
             }
         });
 
-        // 6. Resolve Groups (Elastic Node-Anchored Envelopes)
+        // 7. Resolve Routes
+        routes.forEach((route, i) => {
+            const sequence = [route.src, ...(route.hops || []), route.dst];
+            const points = sequence
+                .map(id => resolvedNodes[id])
+                .filter(n => n !== undefined)
+                .map(n => ({ x: n.x, y: n.y }));
+
+            if (points.length >= 2) {
+                const result = PathResolver.resolve(points, route.config);
+                const routeStyle = {
+                    'animation': `link-unfurl ${0.6 * this.config.metabolism}s ease-in both`,
+                    'animation-delay': `${(currentPulse + (i * stagger))}s`,
+                    '--link-color': ''
+                };
+
+                if (route.tags && route.tags.color) {
+                    routeStyle['--link-color'] = route.tags.color;
+                }
+
+                state.routes.push({
+                    id: route.id,
+                    pathLength: 100,
+                    'stroke-dasharray': 100, 
+                    'stroke-dashoffset': 100,
+                    d: result.d,
+                    class: route.class || 'link',
+                    style: routeStyle
+                });
+
+                // Handle Debug Visualization
+                if (route.config.debug && result.corners) {
+                    const nodesInSequence = [route.src, ...(route.hops || []), route.dst];
+                    result.corners.forEach((cData, cIdx) => {
+                        const targetIdx = route.config.close ? cIdx : cIdx + 1;
+                        const targetNodeId = nodesInSequence[targetIdx];
+                        const targetNode = resolvedNodes[targetNodeId];
+                        if (targetNode) {
+                            if (!targetNode.debug) targetNode.debug = [];
+                            targetNode.debug.push({
+                                type: 'handle-pair',
+                                p1: cData.h1,
+                                p2: cData.h2
+                            });
+                        }
+                    });
+                }
+            }
+        });
+
+        // 8. Resolve Groups (Elastic Node-Anchored Envelopes)
         groups.forEach((group, i) => {
             try {
                 if (!group.members) return;
@@ -199,15 +306,15 @@ class Resolver {
                     .filter(n => n !== undefined && n.x !== undefined && n.y !== undefined);
                 
                 if (memberNodes.length > 0) {
-                    const padding = (group.config && group.config.padding) ? group.config.padding : 25;
-                    const minX = Math.min(...memberNodes.map(n => n.x)) - padding;
-                    const minY = Math.min(...memberNodes.map(n => n.y)) - padding;
-                    const maxX = Math.max(...memberNodes.map(n => n.x)) + padding;
-                    const maxY = Math.max(...memberNodes.map(n => n.y)) + padding;
+                    const padding = this.snap((group.config && group.config.padding) ? group.config.padding : 25);
+                    const minX = this.snap(Math.min(...memberNodes.map(n => n.x)) - padding);
+                    const minY = this.snap(Math.min(...memberNodes.map(n => n.y)) - padding);
+                    const maxX = this.snap(Math.max(...memberNodes.map(n => n.x)) + padding);
+                    const maxY = this.snap(Math.max(...memberNodes.map(n => n.y)) + padding);
                     const width = maxX - minX;
                     const height = maxY - minY;
-                    const centerX = minX + (width / 2);
-                    const centerY = minY + (height / 2);
+                    const centerX = this.snap(minX + (width / 2));
+                    const centerY = this.snap(minY + (height / 2));
 
                     state.groups.push({
                         id: group.id,
@@ -247,8 +354,8 @@ class Resolver {
         let anchorOffset = { x: 0, y: 0 };
 
         if (anchor === 'center') {
-            anchorOffset.x = totalWidth / 2;
-            anchorOffset.y = totalHeight / 2;
+            anchorOffset.x = this.snap(totalWidth / 2);
+            anchorOffset.y = this.snap(totalHeight / 2);
         } else if (typeof anchor === 'number') {
             const r = Math.floor(anchor / cols);
             const c = anchor % cols;
@@ -257,19 +364,19 @@ class Resolver {
         }
 
         const absBase = {
-            x: offset.x + pos.x - anchorOffset.x,
-            y: offset.y + pos.y - anchorOffset.y
+            x: this.snap(offset.x + pos.x - anchorOffset.x),
+            y: this.snap(offset.y + pos.y - anchorOffset.y)
         };
 
         const getCellPos = (index) => {
             if (type === 'grid') {
                 const r = Math.floor(index / cols);
                 const c = index % cols;
-                return { x: absBase.x + (c * gap), y: absBase.y + (r * gap) };
+                return { x: this.snap(absBase.x + (c * gap)), y: this.snap(absBase.y + (r * gap)) };
             } else if (type === 'stack-h') {
-                return { x: absBase.x + (index * gap), y: absBase.y };
+                return { x: this.snap(absBase.x + (index * gap)), y: this.snap(absBase.y) };
             } else if (type === 'stack-v') {
-                return { x: absBase.x, y: absBase.y + (index * gap) };
+                return { x: this.snap(absBase.x), y: this.snap(absBase.y + (index * gap)) };
             }
             return absBase;
         };
@@ -307,13 +414,13 @@ class Resolver {
     }
 
     resolveBox(pos1, pos2) {
-        let height = Math.abs(pos2.y - pos1.y);
-        let width = Math.abs(pos2.x - pos1.x);
+        let height = this.snap(Math.abs(pos2.y - pos1.y));
+        let width = this.snap(Math.abs(pos2.x - pos1.x));
         let xshift = (pos1.x > pos2.x) ? width : 0;
         let yshift = (pos1.y > pos2.y) ? height : 0;
         return {
-            x: pos1.x - xshift,
-            y: pos1.y - yshift,
+            x: this.snap(pos1.x - xshift),
+            y: this.snap(pos1.y - yshift),
             width, height
         };
     }

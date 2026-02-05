@@ -8,7 +8,8 @@ Follows the Resolver/Realizer pattern for Multi-Layer API support.
 import Theme from '../registry/Theme.js';
 import Analyzer from '../geometry/Analyzer.js';
 import Resolver from '../shared/Resolver.js';
-import Blueprints from '../shared/Blueprints.js';
+import L2Compiler from './L2Compiler.js';
+import BlueprintsRegistry from '../registry/BlueprintsRegistry.js';
 import Animations from '../shared/Animations.js';
 
 class Compiler {
@@ -19,17 +20,21 @@ class Compiler {
             viewport: { w: 1920, h: 1080 },
             gridScale: 60
         });
+        this.l2compiler = new L2Compiler({
+            registry: BlueprintsRegistry
+        });
         this.svgWidth = 1920;
         this.svgHeight = 1080;
     }
 
     /**
-     * PASS 1: RESOLVE (L1 -> L2)
+     * PASS 1: RESOLVE (L1 -> L3)
      * Transforms raw model entities into absolute geometric coordinates.
-     * @returns {Object} L2 Geometric State
+     * @returns {Object} L3 Geometric State
      */
     resolve() {
-        return this.resolver.resolve(this.model);
+        const l2ir = this.l2compiler.compile(this.model);
+        return this.resolver.resolve(this.model, l2ir);
     }
 
     audit() {
@@ -61,7 +66,12 @@ class Compiler {
 
         fragments.push('<g id="links">');
         l2.links.forEach(link => {
-            fragments.push(`<line id="${link.id}" class="${link.class}" x1="${link.x1}" y1="${link.y1}" x2="${link.x2}" y2="${link.y2}" />`);
+            const styleStr = this.serializeStyle(link.style);
+            fragments.push(`<line id="${link.id}" class="${link.class}" x1="${link.x1}" y1="${link.y1}" x2="${link.x2}" y2="${link.y2}" pathLength="${link.pathLength}" stroke-dasharray="${link['stroke-dasharray']}" stroke-dashoffset="${link['stroke-dashoffset']}" ${styleStr ? `style="${styleStr}"` : ''} />`);
+        });
+        l2.routes.forEach(route => {
+            const styleStr = this.serializeStyle(route.style);
+            fragments.push(`<path id="${route.id}" class="${route.class}" d="${route.d}" pathLength="${route.pathLength}" stroke-dasharray="${route['stroke-dasharray']}" stroke-dashoffset="${route['stroke-dashoffset']}" ${styleStr ? `style="${styleStr}"` : ''} />`);
         });
         fragments.push('</g>');
 
@@ -77,6 +87,16 @@ class Compiler {
                 const l = node.label;
                 const lStyle = this.serializeStyle(l.style);
                 fragments.push(`<text id="${l.id}" x="${l.x}" y="${l.y}" class="${l.class}" ${lStyle ? `style="${lStyle}"` : ''}>${l.text}</text>`);
+            }
+
+            // 3. Render Debug Handles
+            if (node.debug) {
+                node.debug.forEach(d => {
+                    if (d.type === 'handle-pair') {
+                        fragments.push(`<circle cx="${d.p1.x}" cy="${d.p1.y}" r="6" class="handle-debug" />`);
+                        fragments.push(`<circle cx="${d.p2.x}" cy="${d.p2.y}" r="6" class="handle-debug" />`);
+                    }
+                });
             }
         });
         fragments.push('</g>');
@@ -123,21 +143,44 @@ class Compiler {
     wrap(content, templates = {}) {
         let templateDefs = '';
         Object.keys(templates).forEach(id => {
-            const t = templates[id];
-            templateDefs += `<g id="${id}" ${t.transform ? `transform="${t.transform}"` : ''}>`;
-            t.shapes.forEach(s => {
-                templateDefs += this.renderShape(s);
-            });
+            const template = templates[id];
+            const scale = template.scale || 1.0;
+            templateDefs += `<g id="${id}">`;
+            
+            // 1. Render the boundary first (unscaled)
+            const outline = template.atomics.find(a => a.id === 'outline');
+            if (outline) {
+                templateDefs += this.renderShape(Object.assign({ type: outline.kind }, outline.config));
+            }
+
+            // 2. Render the interior icon scaled on top
+            templateDefs += `<g transform="scale(${scale})">`;
+            if (template.atomics) {
+                template.atomics.forEach(atomic => {
+                    if (atomic.id === 'outline') return; 
+                    const shape = Object.assign({ type: atomic.kind }, atomic.config);
+                    if (atomic.d) {
+                        shape.d = atomic.d;
+                    }
+                    templateDefs += this.renderShape(shape);
+                });
+            }
+            templateDefs += `</g>`;
+
             templateDefs += `</g>\n`;
         });
 
-        // Collect all animations into the style block
-        const animationCSS = Object.values(Animations).join('\n');
+        // Get Style Entity from Model
+        const styles = this.model.get('style') || [];
+        const globalStyle = styles.find(s => s.id === 'style-global') || { css: Theme.css, animations: Theme.animations };
+        
+        const animationCSS = globalStyle.animations || Object.values(Animations).join('\n');
+        const coreCSS = globalStyle.css || Theme.css;
 
         const svg = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg width="${this.svgWidth}" height="${this.svgHeight}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <style>
-        ${Theme.css}
+        ${coreCSS}
         ${animationCSS}
     </style>
     <rect width="100%" height="100%" fill="${Theme.palette.background}" />

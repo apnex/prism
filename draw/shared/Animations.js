@@ -27,11 +27,11 @@ const Animations = {
             100% { opacity: 1; transform: translateY(0); }
         }
     `,
-    // Entrance: Relational Stretch (for links)
-    'link-draw': `
-        @keyframes link-draw {
-            0%   { stroke-dasharray: 0 1000; opacity: 0; }
-            100% { stroke-dasharray: 1000 1000; opacity: 1; }
+    // Entrance: Relational Stretch (Normalized to pathLength=100)
+    'link-unfurl': `
+        @keyframes link-unfurl {
+            from { stroke-dashoffset: 100; opacity: 0; }
+            to   { stroke-dashoffset: 0; opacity: 1; }
         }
     `,
     // State: Persistent Pulse

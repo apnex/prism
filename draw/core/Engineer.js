@@ -62,8 +62,21 @@ class Engineer {
                 case 'links':
                     painter.updateLine(item.id, {
                         class: item.class,
+                        pathLength: item.pathLength,
+                        'stroke-dasharray': item['stroke-dasharray'],
+                        'stroke-dashoffset': item['stroke-dashoffset'],
                         x1: item.x1, y1: item.y1,
                         x2: item.x2, y2: item.y2,
+                        style: item.style
+                    });
+                    break;
+                case 'routes':
+                    painter.update(item.id, {
+                        class: item.class,
+                        pathLength: item.pathLength,
+                        'stroke-dasharray': item['stroke-dasharray'],
+                        'stroke-dashoffset': item['stroke-dashoffset'],
+                        d: item.d,
                         style: item.style
                     });
                     break;
@@ -120,8 +133,21 @@ class Engineer {
                 case 'links':
                     painter.createLine(item.id, {
                         class: item.class || 'link',
+                        pathLength: item.pathLength,
+                        'stroke-dasharray': item['stroke-dasharray'],
+                        'stroke-dashoffset': item['stroke-dashoffset'],
                         x1: item.x1, y1: item.y1,
                         x2: item.x2, y2: item.y2,
+                        style: item.style
+                    }, 'links');
+                    break;
+                case 'routes':
+                    painter.createPath(item.id, {
+                        class: item.class || 'link',
+                        pathLength: item.pathLength,
+                        'stroke-dasharray': item['stroke-dasharray'],
+                        'stroke-dashoffset': item['stroke-dashoffset'],
+                        d: item.d,
                         style: item.style
                     }, 'links');
                     break;
@@ -136,6 +162,13 @@ class Engineer {
 
                     if (item.label) {
                         this.createLabel(item.label);
+                    }
+                    
+                    if (item.debug) {
+                        item.debug.forEach((d, di) => {
+                            painter.createCircle(`${item.id}-debug-${di}-p1`, { cx: d.p1.x, cy: d.p1.y, r: 6, class: 'handle-debug' }, 'nodes');
+                            painter.createCircle(`${item.id}-debug-${di}-p2`, { cx: d.p2.x, cy: d.p2.y, r: 6, class: 'handle-debug' }, 'nodes');
+                        });
                     }
                     break;
             }
@@ -176,6 +209,7 @@ class Engineer {
         l2Model.get('zones').forEach(z => this.upsertEntity('zones', z));
         l2Model.get('groups').forEach(g => this.upsertEntity('groups', g));
         l2Model.get('links').forEach(l => this.upsertEntity('links', l));
+        l2Model.get('routes').forEach(r => this.upsertEntity('routes', r));
         l2Model.get('nodes').forEach(n => this.upsertEntity('nodes', n));
     }
 

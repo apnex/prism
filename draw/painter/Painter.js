@@ -47,10 +47,27 @@ class Painter {
 			"y1"		: spec.y1,
 			"x2"		: spec.x2,
 			"y2"		: spec.y2,
+            "pathLength" : spec.pathLength,
+            "stroke-dasharray" : spec['stroke-dasharray'],
+            "stroke-dashoffset" : spec['stroke-dashoffset'],
 			"style"     : spec.style
 		}));
 		return id;
 	}
+    createPath(id, spec, groupId) {
+        console.log('[ PAINTER ]: path.create[ ' + id + ' ]');
+        let group = document.getElementById(groupId);
+        group.appendChild(this.renderShape('path', {
+            "id"    : id,
+            "class" : spec.class,
+            "d"     : spec.d,
+            "pathLength" : spec.pathLength,
+            "stroke-dasharray" : spec['stroke-dasharray'],
+            "stroke-dashoffset" : spec['stroke-dashoffset'],
+            "style" : spec.style
+        }));
+        return id;
+    }
 	updateLine(id, spec) {
 		return this.update(id, spec);
 	}
@@ -160,7 +177,7 @@ class Painter {
 			} else if (key === 'text') {
                 o.textContent = a[key];
             } else {
-				o.setAttributeNS(ns, key, a[key])
+				o.setAttribute(key, a[key])
 			}
 		}
 		return o;
@@ -202,15 +219,34 @@ class Painter {
             
             console.log(`[ PAINTER ]: Creating Template: ${id}`);
             const template = templates[id];
-            const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-            group.setAttribute('id', id);
-            if (template.transform) group.setAttribute('transform', template.transform);
+            const scale = template.scale || 1.0;
+            const rootGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            rootGroup.setAttribute('id', id);
 
-            template.shapes.forEach(shape => {
-                const el = this.renderShape(shape.type, shape);
-                group.appendChild(el);
-            });
-            defs.appendChild(group);
+            // 1. Unscaled Boundary (Render First)
+            const outlineData = template.atomics.find(a => a.id === 'outline');
+            if (outlineData) {
+                const outlineEl = this.renderShape(outlineData.kind, Object.assign({ type: outlineData.kind }, outlineData.config));
+                rootGroup.appendChild(outlineEl);
+            }
+
+            // 2. Scaled Inner Group (Render on Top)
+            const innerGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            innerGroup.setAttribute('transform', `scale(${scale})`);
+
+            if (template.atomics) {
+                template.atomics.forEach(atomic => {
+                    if (atomic.id === 'outline') return; 
+                    const kind = atomic.kind;
+                    const shape = Object.assign({ type: kind }, atomic.config);
+                    if (atomic.d) shape.d = atomic.d;
+                    const el = this.renderShape(kind, shape);
+                    innerGroup.appendChild(el);
+                });
+            }
+            rootGroup.appendChild(innerGroup);
+
+            defs.appendChild(rootGroup);
         });
         console.log('[ PAINTER ]: Defs content count:', defs.childNodes.length);
     }

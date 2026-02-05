@@ -1,7 +1,8 @@
 import ky from '../lib/ky.min.js';
 import l2Model from './L2Model.js';
 import Resolver from '../shared/Resolver.js';
-import Blueprints from '../shared/Blueprints.js';
+import L2Compiler from './L2Compiler.js';
+import BlueprintsRegistry from '../registry/BlueprintsRegistry.js';
 
 /*
 Director.js - L2 REFLECTOR EDITION
@@ -22,6 +23,10 @@ class Director {
         this.resolver = new Resolver({
             viewport: { w: window.innerWidth, h: window.innerHeight },
             gridScale: 60
+        });
+
+        this.compiler = new L2Compiler({
+            registry: BlueprintsRegistry
         });
 
         this.lastL1Frame = null;
@@ -93,8 +98,10 @@ class Director {
                 // Force a re-resolution if palette changed
                 if (this.lastL1Frame) {
                     const l2Frame = this.resolver.resolve(this.lastL1Frame);
-                    l2Frame.links.forEach(l => this.draw.upsertEntity('links', l));
-                    l2Frame.nodes.forEach(n => this.draw.upsertEntity('nodes', n));
+        l2Frame.links.forEach(l => this.draw.upsertEntity('links', l));
+        l2Frame.routes.forEach(r => this.draw.upsertEntity('routes', r));
+        l2Frame.nodes.forEach(n => this.draw.upsertEntity('nodes', n));
+
                 }
             }
             return;
@@ -120,7 +127,8 @@ class Director {
 
         // 2. Resolve and Targeted Realization
         // We re-resolve the whole model to ensure spatial consistency (e.g. layout shifts)
-        const l2Frame = this.resolver.resolve(this.lastL1Frame);
+        const l2ir = this.compiler.compile(this.lastL1Frame);
+        const l2Frame = this.resolver.resolve(this.lastL1Frame, l2ir);
         
         // Ensure templates are hydrated for new entities
         if (l2Frame.templates) {
@@ -148,7 +156,8 @@ class Director {
         // Update resolver config with current viewport
         this.resolver.config.viewport = { w: window.innerWidth, h: window.innerHeight };
         
-        const l2Frame = this.resolver.resolve(l1Frame);
+        const l2ir = this.compiler.compile(l1Frame);
+        const l2Frame = this.resolver.resolve(l1Frame, l2ir);
         await this.syncL2(l2Frame);
     }
 
@@ -172,6 +181,7 @@ class Director {
         l2Frame.zones.forEach(z => this.draw.upsertEntity('zones', z));
         l2Frame.groups.forEach(g => this.draw.upsertEntity('groups', g));
         l2Frame.links.forEach(l => this.draw.upsertEntity('links', l));
+        l2Frame.routes.forEach(r => this.draw.upsertEntity('routes', r));
         l2Frame.nodes.forEach(n => this.draw.upsertEntity('nodes', n));
         
         console.log('[ DIRECTOR ] Unfurling Wave Triggered.');
@@ -221,56 +231,33 @@ class Director {
     }
 
     async performVisualAudit() {
-        console.log('[ DIRECTOR ] Performing Visual Self-Audit...');
+        console.log('[ DIRECTOR ] Commencing Full Visual Audit (L4 Mirror)...');
+        const svg = document.querySelector('svg');
         const report = {
             timestamp: new Date().toISOString(),
             viewport: { w: window.innerWidth, h: window.innerHeight },
-            entities: [],
-            templates: {}
+            svgMarkup: svg ? svg.innerHTML : 'MISSING',
+            entities: []
         };
-
-        // Audit the Templates in <defs>
-        const defs = document.getElementById('defs');
-        if (defs) {
-            report.templates.raw = defs.innerHTML;
-        }
-
-        const nodes = document.querySelectorAll('#nodes use, #nodes g');
-        nodes.forEach(el => {
-            const style = window.getComputedStyle(el);
-            const entityData = {
-                id: el.id,
-                class: el.getAttribute('class'),
-                computed: {
-                    fill: style.fill,
-                    stroke: style.stroke,
-                    'stroke-width': style.strokeWidth
-                },
-                variables: {
-                    '--vil-pulse': style.getPropertyValue('--vil-pulse').trim(),
-                    '--icon-color': style.getPropertyValue('--icon-color').trim(),
-                    '--fill': style.getPropertyValue('--fill').trim()
-                }
-            };
-            report.entities.push(entityData);
-        });
-
-        const links = document.querySelectorAll('#links line');
-        links.forEach(el => {
-            const style = window.getComputedStyle(el);
+        
+        const selector = '.icon, .link, .waypoint, .group, .panel';
+        const elements = document.querySelectorAll(selector);
+        
+        elements.forEach(el => {
+            const computed = window.getComputedStyle(el);
             report.entities.push({
                 id: el.id,
-                type: 'link',
+                tagName: el.tagName,
                 computed: {
-                    stroke: style.stroke,
-                    'stroke-width': style.strokeWidth
-                },
-                variables: {
-                    '--link-color': style.getPropertyValue('--link-color').trim()
+                    strokeDasharray: computed.strokeDasharray,
+                    strokeDashoffset: computed.strokeDashoffset,
+                    opacity: computed.opacity
                 }
             });
         });
 
+        console.log('[ PEER LOG ]: AUDIT_START: ' + JSON.stringify(report) + ' :AUDIT_END');
+        
         // Broadcast to server log via a dedicated log command first to ensure visibility
         this.network.send('log', `AUDIT_START: ${JSON.stringify(report)} :AUDIT_END`);
         this.network.send('rx-audit-report', report);

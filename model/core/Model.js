@@ -43,7 +43,7 @@ class Model {
 		this.clear();
 		
 		// Enforce Creation Order to preserve relational integrity
-		const order = ['point', 'node', 'layout', 'link', 'zone', 'group'];
+		const order = ['point', 'node', 'layout', 'link', 'zone', 'group', 'route'];
 		order.forEach(kind => {
 			if (data[kind] && this.entity[kind]) {
 				console.log(` - Hydrating ${kind} factory...`);

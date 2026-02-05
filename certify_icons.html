@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRISM v2 Node Certification (Hollow Boundary)</title>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --panel: #141417;
+            --border: #2a2a2e;
+            --text: #e1e1e6;
+            --accent: #4caf50;
+            --fill: #0a0a0c;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .cert-container {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .canvas {
+            width: 240px;
+            height: 240px;
+            background-image: 
+                linear-gradient(to right, #1a1a1e 1px, transparent 1px),
+                linear-gradient(to bottom, #1a1a1e 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: 1px solid #1a1a1e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        svg { width: 100%; height: 100%; overflow: visible; color: var(--accent); }
+
+        .solid { fill: currentColor; stroke: currentColor; stroke-width: 0.2; }
+        .hollow { fill: var(--fill); stroke: currentColor; }
+
+        .label { font-weight: bold; font-size: 1rem; margin-bottom: 8px; }
+        .spec { color: #666; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+    <div class="cert-grid">
+        <!-- [01] HOST -->
+        <div class="cert-container">
+            <div class="label">[01] HOST</div>
+            <div class="canvas">
+                <svg viewBox="-80 -80 160 160">
+                    <circle class="hollow" r="70" style="stroke-width: 7;" />
+                    <path class="hollow" d="M-35 -38 L34 -38 Q38 -38 38 -35 L38 14 Q38 17 34 17 L10 17 Q7 17 7 20 L7 24 Q7 27 10 27 L34 27 Q38 27 38 30 L38 34 Q38 38 34 38 L-35 38 Q-38 38 -38 34 L-38 30 Q-38 27 -35 27 L-11 27 Q-8 27 -8 24 L-8 20 Q-8 17 -11 17 L-35 17 Q-38 17 -38 14 L-38 -35 Q-38 -38 -35 -38 Z" style="stroke-width: 7;" />
+                </svg>
+            </div>
+            <div class="spec">Hollow Boundary | Hollow Icon | Stroke: 7</div>
+        </div>
+
+        <!-- [02] ROUTER -->
+        <div class="cert-container">
+            <div class="label">[02] ROUTER</div>
+            <div class="canvas">
+                <svg viewBox="-80 -80 160 160">
+                    <circle class="hollow" r="70" style="stroke-width: 7;" />
+                    <ellipse class="hollow" rx="35" ry="10" transform="rotate(45 0 0)" style="stroke-width: 5;" />
+                    <ellipse class="hollow" rx="35" ry="10" transform="rotate(-45 0 0)" style="stroke-width: 5;" />
+                    <path class="solid" d="M-4 0 L-4 -36 Q-4 -38 -6 -38 L-10 -38 Q-12 -38 -11 -40 L-1 -52 Q 0 -53 1 -52 L 11 -40 Q 12 -38 10 -38 L 6 -38 Q 4 -38 4 -36 L 4 0 Q 4 2 2 2 L -2 2 Q -4 2 -4 0 Z" />
+                    <path class="solid" d="M 4 0 L 4 36 Q 4 38 6 38 L 10 38 Q 12 38 11 40 L 1 52 Q 0 53 -1 52 L -11 40 Q -12 38 -10 38 L -6 38 Q -4 38 -4 36 L -4 0 Q -4 -2 -2 -2 L 2 -2 Q 4 -2 4 0 Z" />
+                    <path class="solid" d="M 0 4 L 36 4 Q 38 4 38 6 L 38 10 Q 38 12 40 11 L 52 1 Q 53 0 52 -1 L 40 -11 Q 38 -12 38 -10 L 38 -6 Q 38 -4 36 -4 L 0 -4 Q -2 -4 -2 -2 L -2 2 Q -2 4 0 4 Z" />
+                    <path class="solid" d="M 0 -4 L -36 -4 Q -38 -4 -38 -6 L -38 -10 Q -38 -12 -40 -11 L -52 -1 Q -53 0 -52 1 L -40 11 Q -38 12 -38 10 L -38 6 Q -38 4 -36 4 L 0 4 Q 2 4 2 2 L 2 -2 Q 2 -4 0 -4 Z" />
+                    <circle class="hollow" r="15" style="stroke-width: 5;" />
+                </svg>
+            </div>
+            <div class="spec">Hollow Boundary | Multi-Atomic Router</div>
+        </div>
+
+        <!-- [03] SERVER -->
+        <div class="cert-container">
+            <div class="label">[03] SERVER</div>
+            <div class="canvas">
+                <svg viewBox="-80 -80 160 160">
+                    <circle class="hollow" r="70" style="stroke-width: 7;" />
+                    <rect class="hollow" x="-24" y="-24" width="48" height="48" rx="4" style="stroke-width: 7;" />
+                    <rect class="solid" x="-12" y="-12" width="24" height="24" rx="4" style="stroke-width: 0.2;" />
+                    <line class="hollow" x1="24" y1="-12" x2="37" y2="-12" style="stroke-width: 7;" />
+                    <line class="hollow" x1="24" y1="0" x2="37" y2="0" style="stroke-width: 7;" />
+                    <line class="hollow" x1="24" y1="12" x2="37" y2="12" style="stroke-width: 7;" />
+                    <line class="hollow" x1="-37" y1="-12" x2="-24" y2="-12" style="stroke-width: 7;" />
+                    <line class="hollow" x1="-37" y1="0" x2="-24" y2="0" style="stroke-width: 7;" />
+                    <line class="hollow" x1="-37" y1="12" x2="-24" y2="12" style="stroke-width: 7;" />
+                    <line class="hollow" x1="-12" y1="24" x2="-12" y2="37" style="stroke-width: 7;" />
+                    <line class="hollow" x1="0" y1="24" x2="0" y2="37" style="stroke-width: 7;" />
+                    <line class="hollow" x1="12" y1="24" x2="12" y2="37" style="stroke-width: 7;" />
+                    <line class="hollow" x1="-12" y1="-37" x2="-12" y2="-24" style="stroke-width: 7;" />
+                    <line class="hollow" x1="0" y1="-37" x2="0" y2="-24" style="stroke-width: 7;" />
+                    <line class="hollow" x1="12" y1="-37" x2="12" y2="-24" style="stroke-width: 7;" />
+                </svg>
+            </div>
+            <div class="spec">Hollow Boundary | Multi-Line Server</div>
+        </div>
+
+        <!-- [04] LOADBALANCER -->
+        <div class="cert-container">
+            <div class="label">[04] LOADBALANCER</div>
+            <div class="canvas">
+                <svg viewBox="-80 -80 160 160">
+                    <circle class="hollow" r="70" style="stroke-width: 7;" />
+                    <line class="hollow" x1="-40" y1="0" x2="0" y2="0" style="stroke-width: 10;" />
+                    <circle class="solid" r="10" cx="-40" cy="0" style="stroke-width: 0.2;" />
+                    <path class="solid" d="M 0 4 L 36 4 Q 38 4 38 6 L 38 10 Q 38 12 40 11 L 52 1 Q 53 0 52 -1 L 40 -11 Q 38 -12 38 -10 L 38 -6 Q 38 -4 36 -4 L 0 -4 Q -2 -4 -2 -2 L -2 2 Q -2 4 0 4 Z" transform="rotate(-45 0 0)" />
+                    <path class="solid" d="M 0 4 L 36 4 Q 38 4 38 6 L 38 10 Q 38 12 40 11 L 52 1 Q 53 0 52 -1 L 40 -11 Q 38 -12 38 -10 L 38 -6 Q 38 -4 36 -4 L 0 -4 Q -2 -4 -2 -2 L -2 2 Q -2 4 0 4 Z" />
+                    <path class="solid" d="M 0 4 L 36 4 Q 38 4 38 6 L 38 10 Q 38 12 40 11 L 52 1 Q 53 0 52 -1 L 40 -11 Q 38 -12 38 -10 L 38 -6 Q 38 -4 36 -4 L 0 -4 Q -2 -4 -2 -2 L -2 2 Q -2 4 0 4 Z" transform="rotate(45 0 0)" />
+                    <circle class="hollow" r="15" style="stroke-width: 5;" />
+                </svg>
+            </div>
+            <div class="spec">Hollow Boundary | 3-Way LB</div>
+        </div>
+
+        <!-- [05] VXLAN -->
+        <div class="cert-container">
+            <div class="label">[05] VXLAN</div>
+            <div class="canvas">
+                <svg viewBox="-80 -80 160 160">
+                    <circle class="hollow" r="70" style="stroke-width: 7;" />
+                    <path class="solid" d="M -10 -20 L 26 -20 Q 28 -20 28 -18 L 28 -14 Q 28 -12 30 -13 L 42 -23 Q 43 -24 42 -25 L 30 -35 Q 28 -36 28 -34 L 28 -30 Q 28 -28 26 -28 L -10 -28 Q -12 -28 -12 -26 L -12 -22 Q -12 -20 -10 -20 Z" />
+                    <path class="solid" d="M -10 12 L 26 12 Q 28 12 28 14 L 28 18 Q 28 20 30 19 L 42 9 Q 43 8 42 7 L 30 -3 Q 28 -4 28 -2 L 28 2 Q 28 4 26 4 L -10 4 Q -12 4 -12 6 L -12 10 Q -12 12 -10 12 Z" />
+                    <path class="solid" d="M 10 -4 L -26 -4 Q -28 -4 -28 -2 L -28 2 Q -28 4 -30 3 L -42 -7 Q -43 -8 -42 -9 L -30 -19 Q -28 -20 -28 -18 L -28 -14 Q -28 -12 -26 -12 L 10 -12 Q 12 -12 12 -10 L 12 -6 Q 12 -4 10 -4 Z" />
+                    <path class="solid" d="M 10 28 L -26 28 Q -28 28 -28 30 L -28 34 Q -28 36 -30 35 L -42 25 Q -43 24 -42 23 L -30 13 Q -28 12 -28 14 L -28 18 Q -28 20 -26 20 L 10 20 Q 12 20 12 22 L 12 26 Q 12 28 10 28 Z" />
+                </svg>
+            </div>
+            <div class="spec">Hollow Boundary | Interleaved VXLAN</div>
+        </div>
+
+        <!-- [06] FIREWALL -->
+        <div class="cert-container">
+            <div class="label">[06] FIREWALL</div>
+            <div class="canvas">
+                <svg viewBox="-80 -80 160 160">
+                    <circle class="hollow" r="70" style="stroke-width: 7;" />
+                    <rect class="solid" x="-45" y="-35" width="20" height="20" rx="4" style="stroke-width: 0.2;" />
+                    <rect class="solid" x="-20" y="-35" width="40" height="20" rx="4" style="stroke-width: 0.2;" />
+                    <rect class="solid" x="25" y="-35" width="20" height="20" rx="4" style="stroke-width: 0.2;" />
+                    <rect class="solid" x="-45" y="-10" width="42" height="20" rx="4" style="stroke-width: 0.2;" />
+                    <rect class="solid" x="3" y="-10" width="42" height="20" rx="4" style="stroke-width: 0.2;" />
+                    <rect class="solid" x="-45" y="15" width="20" height="20" rx="4" style="stroke-width: 0.2;" />
+                    <rect class="solid" x="-20" y="15" width="40" height="20" rx="4" style="stroke-width: 0.2;" />
+                    <rect class="solid" x="25" y="15" width="20" height="20" rx="4" style="stroke-width: 0.2;" />
+                </svg>
+            </div>
+            <div class="spec">Hollow Boundary | Brick Grid</div>
+        </div>
+    </div>
+
+</body>
+</html>

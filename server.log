@@ -1,0 +1,144 @@
+INIT new { ENGINE }
+INIT new { MODEL }
+INIT new { SERVEREMITTER }
+INIT new { PointFactory }
+INIT new { NodeFactory }
+INIT new { LinkFactory }
+INIT new { ZoneFactory }
+INIT new { LayoutFactory }
+INIT new { GroupFactory }
+INIT new { StyleFactory }
+INIT new { RouteFactory }
+INIT new { RouterEngine: MODULAR }
+INIT new { MessageRouter }
+[ ROUTER ] Registering handler for command: tx-entities
+[ ROUTER ] Registering handler for command: system-lock
+[ ROUTER ] Registering handler for command: audit-request
+[ ROUTER ] Registering handler for command: rx-audit-report
+[ ROUTER ] Registering handler for command: rx-entities
+[ ROUTER ] Registering handler for command: delete-entity
+[ ROUTER ] Registering handler for command: log
+[ ROUTER ] Registering handler for command: set
+[ ROUTER ] Registering handler for command: telemetry
+INIT new { PeerGroup }
+{}
+SERVER instance launching with name[ server01 : 8081 ]...
+Starting PeerGroup Server...
+{
+	"port": 8081,
+	"host": "0.0.0.0"
+}
+[ SERVER ] Seeding Hilbert Curve Scenario...
+[ STYLEFACTORY ] Created style entity: style-global
+[ REFLECT ]: create style style-global
+Creating new layout in Model: layout-fa7e90
+[ REFLECT ]: create layout layout-fa7e90
+[ NODEFACTORY ] Created node node-31125e at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-31125e
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-916912 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-916912
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-d1870e at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-d1870e
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-1d9233 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-1d9233
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-ca6a95 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-ca6a95
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-6f3881 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-6f3881
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-8f5de4 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-8f5de4
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-6e790b at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-6e790b
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-577cb1 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-577cb1
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-ee5539 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-ee5539
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-4a865a at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-4a865a
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-1a9ae7 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-1a9ae7
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-685f36 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-685f36
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-67ac26 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-67ac26
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-a80453 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-a80453
+[ REFLECT ]: update layout layout-fa7e90
+[ NODEFACTORY ] Created node node-859af4 at { x: 0, y: 0 }
+Trigger CREATE exist for NODE - executing callback
+[ REFLECT ]: create node node-859af4
+[ REFLECT ]: update layout layout-fa7e90
+Creating new ROUTE in Model: route-35eb00
+[ REFLECT ]: create route route-35eb00
+[ SERVER ] Controller Ready.
+[ API ] REST Gateway active on port 4041
+[ L2COMPILER ] Compiling Symbolic IR...
+[ RESOLVER ] Resolving Spatial IR...
+[ COMPILER ] Realizing L2 -> L3 Visual Substrate...
+INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:36494
+IN: WebSocket readyState[1] successfully connected
+New peer [127.0.0.1:36494] created!
+[ CONTROL ] tx-entities -> RESOLVING L1 FOR CLIENT...
+[ TELEMETRY ] Received from 127.0.0.1:36494: { viewport: { w: 2560, h: 1319 } }
+WebSocket [xx] terminated
+Old peer [127.0.0.1:36494] deleted!
+INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:36630
+IN: WebSocket readyState[1] successfully connected
+New peer [127.0.0.1:36630] created!
+[ CONTROL ] tx-entities -> RESOLVING L1 FOR CLIENT...
+[ TELEMETRY ] Received from 127.0.0.1:36630: { viewport: { w: 2560, h: 1319 } }
+[ L2COMPILER ] Compiling Symbolic IR...
+[ RESOLVER ] Resolving Spatial IR...
+[ COMPILER ] Realizing L2 -> L3 Visual Substrate...
+[ L2COMPILER ] Compiling Symbolic IR...
+[ RESOLVER ] Resolving Spatial IR...
+[ COMPILER ] Realizing L2 -> L3 Visual Substrate...
+[ REFLECT ]: update layout layout-fa7e90
+[ L2COMPILER ] Compiling Symbolic IR...
+[ RESOLVER ] Resolving Spatial IR...
+[ COMPILER ] Realizing L2 -> L3 Visual Substrate...
+WebSocket [xx] terminated
+Old peer [127.0.0.1:36630] deleted!
+INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:40882
+IN: WebSocket readyState[1] successfully connected
+New peer [127.0.0.1:40882] created!
+[ CONTROL ] tx-entities -> RESOLVING L1 FOR CLIENT...
+[ TELEMETRY ] Received from 127.0.0.1:40882: { viewport: { w: 2560, h: 1319 } }
+WebSocket [xx] terminated
+Old peer [127.0.0.1:40882] deleted!
+INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:41656
+IN: WebSocket readyState[1] successfully connected
+New peer [127.0.0.1:41656] created!
+[ CONTROL ] tx-entities -> RESOLVING L1 FOR CLIENT...
+[ TELEMETRY ] Received from 127.0.0.1:41656: { viewport: { w: 2560, h: 1319 } }
+WebSocket [xx] terminated
+Old peer [127.0.0.1:41656] deleted!
