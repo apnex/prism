@@ -1,0 +1,78 @@
+{
+    "node": [
+        { "name": "roof-l", "type": "waypoint", "styles": ["style-hidden"] },
+        { "name": "roof-r", "type": "waypoint", "styles": ["style-hidden"] },
+        { "name": "roof-top", "type": "waypoint", "styles": ["style-hidden"] },
+        { "name": "window-l", "type": "host", "styles": ["style-window"] },
+        { "name": "window-r", "type": "host", "styles": ["style-window"] },
+        { "name": "door", "type": "server", "styles": ["style-door"] }
+    ],
+    "layout": [
+        {
+            "name": "roof-base",
+            "members": ["roof-l", "roof-r"],
+            "spec": { "type": "stack-h", "gap": 320 }
+        },
+        {
+            "name": "roof-assembly",
+            "members": ["roof-top", "roof-base"],
+            "spec": { "type": "stack-v", "gap": 120 }
+        },
+        {
+            "name": "window-row",
+            "members": ["window-l", "window-r"],
+            "spec": { "type": "stack-h", "gap": 120 }
+        },
+        {
+            "name": "walls-facade",
+            "members": ["window-row", "door"],
+            "spec": { "type": "stack-v", "gap": 100, "padding": 40 }
+        },
+        {
+            "name": "house-main-stack",
+            "members": ["roof-assembly", "walls-facade"],
+            "spec": { "type": "stack-v", "gap": 140 },
+            "pos": { "anchor": "center" }
+        }
+    ],
+    "route": [
+        {
+            "name": "roof-outline",
+            "src": "roof-l",
+            "dst": "roof-l",
+            "hops": ["roof-top", "roof-r"],
+            "spec": { "close": true },
+            "styles": ["style-roof-realization"]
+        }
+    ],
+    "zone": [
+        {
+            "name": "house-body",
+            "layout": "walls-facade",
+            "cells": [0, 1],
+            "styles": ["style-facade-realization"]
+        }
+    ],
+    "style": [
+        {
+            "id": "style-hidden",
+            "spec": { "props": { "opacity": 0 } }
+        },
+        {
+            "id": "style-facade-realization",
+            "spec": { "props": { "fill": "#8D6E63", "fill-opacity": 1, "stroke": "#5D4037", "stroke-width": 4 } }
+        },
+        {
+            "id": "style-roof-realization",
+            "spec": { "props": { "stroke": "#B71C1C", "stroke-width": 6, "fill": "#C62828", "fill-opacity": 1 } }
+        },
+        {
+            "id": "style-window",
+            "spec": { "props": { "--icon-color": "#81D4FA" } }
+        },
+        {
+            "id": "style-door",
+            "spec": { "props": { "--icon-color": "#FFE0B2" } }
+        }
+    ]
+}

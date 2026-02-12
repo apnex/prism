@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "style",
+    "props": {
+      "--icon-color": "#aed581"
+    },
+    "name": "style-node-default"
+  },
+  {
+    "kind": "node",
+    "type": "router",
+    "tags": {
+      "label": "RECON-1"
+    },
+    "name": "test-router"
+  },
+  {
+    "kind": "layout",
+    "type": "grid",
+    "pos": {
+      "x": 400,
+      "y": 400
+    },
+    "config": {
+      "columns": 1,
+      "rows": 1,
+      "gap": 60,
+      "anchor": "center"
+    },
+    "members": [
+      "test-router"
+    ],
+    "tags": {
+      "enable": true
+    },
+    "name": "test-layout"
+  }
+]

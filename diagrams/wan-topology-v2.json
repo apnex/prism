@@ -1,0 +1,239 @@
+[
+  {
+    "type": "vxlan",
+    "name": "global-wan",
+    "kind": "node"
+  },
+  {
+    "type": "router",
+    "name": "site-a-gateway",
+    "tags": {
+      "site": "Site-A"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "router",
+    "name": "site-b-gateway",
+    "tags": {
+      "site": "Site-B"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "router",
+    "name": "site-c-gateway",
+    "tags": {
+      "site": "Site-C"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "firewall",
+    "name": "site-a-firewall",
+    "tags": {
+      "site": "Site-A"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "firewall",
+    "name": "site-b-firewall",
+    "tags": {
+      "site": "Site-B"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "server",
+    "name": "app-1",
+    "tags": {
+      "site": "Site-A"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "server",
+    "name": "app-2",
+    "tags": {
+      "site": "Site-A"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "server",
+    "name": "db-1",
+    "tags": {
+      "site": "Site-B"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "host",
+    "name": "user-1",
+    "tags": {
+      "site": "Site-C"
+    },
+    "kind": "node"
+  },
+  {
+    "pos": {
+      "anchor": "center"
+    },
+    "spec": {
+      "type": "grid",
+      "gap": 400,
+      "columns": 2,
+      "align": "center"
+    },
+    "members": [
+      "global-wan",
+      "site-a-internal",
+      "site-b-internal",
+      "site-c-internal"
+    ],
+    "kind": "layout",
+    "name": "wan-layout"
+  },
+  {
+    "spec": {
+      "type": "grid",
+      "gap": 100,
+      "columns": 2,
+      "origin": "c0",
+      "align": "center"
+    },
+    "members": [
+      "site-a-gateway",
+      "site-a-firewall",
+      "app-1",
+      "app-2"
+    ],
+    "kind": "layout",
+    "name": "site-a-internal"
+  },
+  {
+    "spec": {
+      "type": "stack-v",
+      "gap": 100,
+      "origin": "c0",
+      "align": "center"
+    },
+    "members": [
+      "site-b-gateway",
+      "site-b-firewall",
+      "db-1"
+    ],
+    "kind": "layout",
+    "name": "site-b-internal"
+  },
+  {
+    "spec": {
+      "type": "stack-v",
+      "gap": 100,
+      "origin": "c0",
+      "align": "center"
+    },
+    "members": [
+      "site-c-gateway",
+      "user-1"
+    ],
+    "kind": "layout",
+    "name": "site-c-internal"
+  },
+  {
+    "src": "site-a-gateway",
+    "dst": "global-wan",
+    "kind": "link",
+    "name": "wan-a"
+  },
+  {
+    "src": "site-b-gateway",
+    "dst": "global-wan",
+    "kind": "link",
+    "name": "wan-b"
+  },
+  {
+    "src": "site-c-gateway",
+    "dst": "global-wan",
+    "kind": "link",
+    "name": "wan-c"
+  },
+  {
+    "src": "site-a-gateway",
+    "dst": "site-a-firewall",
+    "kind": "link",
+    "name": "a-gw-fw"
+  },
+  {
+    "src": "site-b-gateway",
+    "dst": "site-b-firewall",
+    "kind": "link",
+    "name": "b-gw-fw"
+  },
+  {
+    "src": "site-a-firewall",
+    "dst": "app-1",
+    "kind": "link",
+    "name": "a-fw-srv1"
+  },
+  {
+    "src": "site-a-firewall",
+    "dst": "app-2",
+    "kind": "link",
+    "name": "a-fw-srv2"
+  },
+  {
+    "src": "site-b-firewall",
+    "dst": "db-1",
+    "kind": "link",
+    "name": "b-fw-srv1"
+  },
+  {
+    "src": "site-c-gateway",
+    "dst": "user-1",
+    "kind": "link",
+    "name": "c-gw-h1"
+  },
+  {
+    "layout": "wan-layout",
+    "cells": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "name": "wan-core",
+    "spec": {
+      "padding": 100
+    },
+    "kind": "zone"
+  },
+  {
+    "layout": "site-a-internal",
+    "cells": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "name": "site-a-dc",
+    "spec": {
+      "padding": 40
+    },
+    "kind": "zone"
+  },
+  {
+    "layout": "site-b-internal",
+    "cells": [
+      0,
+      1,
+      2
+    ],
+    "name": "site-b-branch",
+    "spec": {
+      "padding": 40
+    },
+    "kind": "zone"
+  }
+]

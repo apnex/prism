@@ -1,234 +1,194 @@
 /*
-Engineer.js - L2 REALIZER EDITION
-Responsibility: Realize the L2 Geometric Model into the L3 Physical Painter.
+Engineer.js - L3 REALIZER EDITION
+Responsibility: Realize the L3 Spatial Model into the L4 Physical Painter.
+v5.2: Deferred DOM Binding.
 */
 
 import painterFactory from '../painter/Painter.js';
-import l2Model from './L2Model.js';
-import Blueprints from '../shared/Blueprints.js';
+import l3Model from './L3Model.js';
 
-const painter = painterFactory('canvas');
+const painter = painterFactory('container');
 
 class Engineer {
-    constructor() {
-        console.log('INIT new { ENGINEER: L2-REALIZER }');
+    constructor(network) {
+        console.log('INIT new { ENGINEER: L3-REALIZER }');
         this.painter = painter;
-        
-		this.groups = {
-			nodes: document.getElementById('nodes'),
-			zones: document.getElementById('zones'),
-			groups: document.getElementById('groups'),
-			links: document.getElementById('links'),
-			grid: document.getElementById('grid'),
-			anchors: document.getElementById('grid')
-		};
+        this.network = network;
+        this.sweepSuppressed = false;
+        this.groups = null;
+    }
 
-        Object.keys(this.groups).forEach(key => {
-            if (!this.groups[key]) {
-                console.warn(`[ ENGINEER ] CRITICAL: Group [ ${key} ] not found in DOM!`);
-            }
+    initGroups() {
+        if (this.groups) return;
+        const ids = ['nodes', 'zones', 'groups', 'links', 'layouts'];
+        this.groups = {};
+        ids.forEach(id => {
+            this.groups[id] = document.getElementById(id);
         });
     }
 
     /**
-     * Targeted Realization: Update or Create a single entity in the L3 substrate.
-     * @param {string} kind - anchors, zones, groups, links, nodes
-     * @param {Object} item - Resolved L2 entity
+     * Targeted Realization: Update or Create a single entity in the L4 substrate.
      */
     upsertEntity(kind, item) {
-        // console.log(`[ ENGINEER ] Upserting ${kind}: ${item.id}`);
-        
-        // 1. Update Shadow Model
-        l2Model.upsert(kind, item);
+        this.initGroups();
 
-        // 2. Realize to DOM
+        // 1. Realize to DOM
+        if (kind === 'vars') {
+            l3Model.state.vars = item;
+            painter.upsertVars(item);
+            return;
+        }
+
+        // 2. Update Shadow Model
+        l3Model.upsert(kind, item);
+
+        if (kind === 'style') {
+            const spec = item.spec || {};
+            if (item.id === 'style-global') {
+                if (spec.css) painter.ingestCSS(spec.css);
+                if (spec.defs) painter.hydrateRegistry(spec.defs);
+                if (spec.props) painter.upsertVars(this.toSovereignVars(spec.props));
+                painter.commit();
+                return;
+            }
+            const selector = `.${item.id}`;
+            painter.upsertStyleRule(selector, spec.props || spec);
+            return;
+        }
+
         const element = document.getElementById(item.id);
         
+        // Prepare Attributes
+        const attr = Object.assign({}, item);
+        if (item.styleRefs) attr.class = item.styleRefs.join(' ');
+
         if (element) {
-            // Update existing
             switch (kind) {
-                case 'anchors':
-                    painter.updateIcon(item.id, { cx: item.x, cy: item.y });
+                case 'cells':
+                    attr.cx = item.x;
+                    attr.cy = item.y;
+                    painter.updateCircle(item.id, attr);
                     break;
                 case 'zones':
                 case 'groups':
-                    painter.updateRect(item.id, {
-                        class: item.class,
-                        x: item.x, y: item.y,
-                        width: item.width, height: item.height,
-                        style: item.style
-                    });
+                    painter.updateRect(item.id, attr);
                     break;
                 case 'links':
-                    painter.updateLine(item.id, {
-                        class: item.class,
-                        pathLength: item.pathLength,
-                        'stroke-dasharray': item['stroke-dasharray'],
-                        'stroke-dashoffset': item['stroke-dashoffset'],
-                        x1: item.x1, y1: item.y1,
-                        x2: item.x2, y2: item.y2,
-                        style: item.style
-                    });
+                    painter.updateLine(item.id, attr);
                     break;
                 case 'routes':
-                    painter.update(item.id, {
-                        class: item.class,
-                        pathLength: item.pathLength,
-                        'stroke-dasharray': item['stroke-dasharray'],
-                        'stroke-dashoffset': item['stroke-dashoffset'],
-                        d: item.d,
-                        style: item.style
-                    });
+                    painter.createPath(item.id, attr, 'links');
                     break;
                 case 'nodes':
-                    painter.updateIcon(item.id, {
-                        x: item.x, y: item.y,
-                        style: item.style,
-                        class: item.class
-                    });
-                    
-                    // Update or Create sibling label
-                    if (item.label) {
-                        const existingLabel = document.getElementById(item.label.id);
-                        if (existingLabel) {
-                            painter.assignAttr(existingLabel, { 
-                                x: item.label.x, 
-                                y: item.label.y,
-                                style: item.label.style
-                            });
-                            existingLabel.textContent = item.label.text;
-                        } else {
-                            this.createLabel(item.label);
-                        }
-                    } else {
-                        painter.delete(`${item.id}-label`);
-                    }
+                    painter.updateIcon(item.id, attr);
                     break;
             }
         } else {
-            // Create new
             switch (kind) {
-                case 'anchors':
-                    painter.createCircle(item.id, {
-                        class: `anchor anchor-l${item.depth || 0}`,
-                        r: 4, cx: item.x, cy: item.y
-                    }, 'grid');
+                case 'cells':
+                    painter.createCircle(item.id, Object.assign({ r: 5, cx: item.x, cy: item.y }, attr), 'layouts');
                     break;
                 case 'zones':
-                    painter.createRect(item.id, {
-                        class: item.class || 'zone',
-                        x: item.x, y: item.y,
-                        width: item.width, height: item.height,
-                        style: item.style
-                    }, 'zones');
+                    painter.createRect(item.id, attr, 'zones');
                     break;
                 case 'groups':
-                    painter.createRect(item.id, {
-                        class: item.class || 'group',
-                        x: item.x, y: item.y,
-                        width: item.width, height: item.height,
-                        style: item.style
-                    }, 'groups');
+                    painter.createRect(item.id, attr, 'groups');
                     break;
                 case 'links':
-                    painter.createLine(item.id, {
-                        class: item.class || 'link',
-                        pathLength: item.pathLength,
-                        'stroke-dasharray': item['stroke-dasharray'],
-                        'stroke-dashoffset': item['stroke-dashoffset'],
-                        x1: item.x1, y1: item.y1,
-                        x2: item.x2, y2: item.y2,
-                        style: item.style
-                    }, 'links');
+                    painter.createLine(item.id, attr, 'links');
                     break;
                 case 'routes':
-                    painter.createPath(item.id, {
-                        class: item.class || 'link',
-                        pathLength: item.pathLength,
-                        'stroke-dasharray': item['stroke-dasharray'],
-                        'stroke-dashoffset': item['stroke-dashoffset'],
-                        d: item.d,
-                        style: item.style
-                    }, 'links');
+                    painter.createPath(item.id, attr, 'links');
                     break;
                 case 'nodes':
-                    painter.createIcon(item.id, {
-                        type: item.type,
-                        templateId: item.templateId,
-                        class: item.class || 'icon',
-                        x: item.x, y: item.y,
-                        style: item.style
-                    }, 'nodes');
-
-                    if (item.label) {
-                        this.createLabel(item.label);
-                    }
-                    
-                    if (item.debug) {
-                        item.debug.forEach((d, di) => {
-                            painter.createCircle(`${item.id}-debug-${di}-p1`, { cx: d.p1.x, cy: d.p1.y, r: 6, class: 'handle-debug' }, 'nodes');
-                            painter.createCircle(`${item.id}-debug-${di}-p2`, { cx: d.p2.x, cy: d.p2.y, r: 6, class: 'handle-debug' }, 'nodes');
-                        });
-                    }
+                    painter.createIcon(item.id, attr, 'nodes');
                     break;
             }
         }
     }
 
-    createLabel(spec) {
-        const labelEl = painter.renderShape('text', {
-            id: spec.id,
-            x: spec.x, 
-            y: spec.y,
-            text: spec.text,
-            class: spec.class,
-            style: spec.style
-        });
-        if (this.groups.nodes) {
-            this.groups.nodes.appendChild(labelEl);
-        }
-    }
-
-    /**
-     * Full Refresh: Re-render the entire L3 substrate from the L2 Model.
-     */
     refresh() {
-        console.log('[ ENGINEER ] Refreshing L3 from L2 Model...');
-        
-        // Clear current view
+        console.log('[ ENGINEER ] Refreshing L4 from L3 Model...');
         this.clear();
-
-        // 0. Hydrate Templates
-        const templates = l2Model.getTemplates();
-        if (templates) {
-            painter.hydrateTemplates(templates);
-        }
-
-        // Sequential render using upsert
-        l2Model.get('anchors').forEach(a => this.upsertEntity('anchors', a));
-        l2Model.get('zones').forEach(z => this.upsertEntity('zones', z));
-        l2Model.get('groups').forEach(g => this.upsertEntity('groups', g));
-        l2Model.get('links').forEach(l => this.upsertEntity('links', l));
-        l2Model.get('routes').forEach(r => this.upsertEntity('routes', r));
-        l2Model.get('nodes').forEach(n => this.upsertEntity('nodes', n));
+        l3Model.get('styles').forEach(s => this.upsertEntity('style', s));
+        const templates = l3Model.getTemplates();
+        if (templates) painter.hydrateTemplates(templates);
+        l3Model.get('cells').forEach(c => this.upsertEntity('cells', c));
+        l3Model.get('zones').forEach(z => this.upsertEntity('zones', z));
+        l3Model.get('groups').forEach(g => this.upsertEntity('groups', g));
+        l3Model.get('links').forEach(l => this.upsertEntity('links', l));
+        l3Model.get('routes').forEach(r => this.upsertEntity('routes', r));
+        l3Model.get('nodes').forEach(n => this.upsertEntity('nodes', n));
     }
 
     clear() {
-        Object.values(this.groups).forEach(group => {
-            if (group) group.innerHTML = '';
+        this.initGroups();
+        Object.values(this.groups).forEach(group => { if (group) group.innerHTML = ''; });
+    }
+
+    toSovereignVars(props = {}) {
+        const vars = {};
+        Object.entries(props).forEach(([key, val]) => {
+            const cleanKey = key.startsWith('--') ? key.substring(2) : key;
+            vars[cleanKey] = val;
         });
+        return vars;
     }
 
     deleteEntity(id) {
-        l2Model.delete(id);
+        l3Model.delete(id);
         painter.delete(id);
-        // Also delete label if exists
+        // Secondary Suffix Pruning (Safety)
         painter.delete(`${id}-label`);
+        painter.delete(`${id}--icon`);
+        painter.delete(`${id}--label`);
+        painter.delete(`${id}--path`);
+        
+        if (!this.sweepSuppressed) {
+            this.sweepCSSOM();
+            this.sweepSuppressed = true;
+            setTimeout(() => { this.sweepSuppressed = false; }, 5000);
+        }
+    }
+
+    sweepCSSOM() {
+        const activeStyles = new Set();
+        
+        // 1. Collect all active styleRefs from the complete Geometry
+        const geoKinds = ['nodes', 'links', 'routes', 'zones', 'groups', 'cells'];
+        geoKinds.forEach(kind => {
+            const entities = l3Model.get(kind);
+            entities.forEach(entity => {
+                if (entity.styleRefs) {
+                    entity.styleRefs.forEach(ref => activeStyles.add(`.${ref}`));
+                }
+            });
+        });
+
+        // 2. Purge orphaned fingerprinted styles
+        // We ONLY target fingerprinted styles (l3-style-) or known blueprints (style-)
+        // Foundations are protected by Painter.inalienable
+        let purgedCount = 0;
+        const registrySelectors = Array.from(painter.registry.keys());
+        
+        registrySelectors.forEach(selector => {
+            if (activeStyles.has(selector)) return;
+            
+            // Only purge transient styles
+            if (selector.startsWith('.l3-style-') || selector.startsWith('.style-')) {
+                purgedCount++;
+                painter.removeStyleRule(selector);
+            }
+        });
+        
+        if (this.network) {
+            this.network.send('log', `[ ENGINEER ] Sweep: Active=${activeStyles.size}, Purged=${purgedCount}, Registry=${painter.registry.size}`);
+        }
+        
+        painter.commit();
     }
 }
 
-const createInstance = () => {
-    return new Engineer();
-};
-
+const createInstance = (network) => { return new Engineer(network); };
 export default createInstance;

@@ -1,6 +1,7 @@
 //https://ably.com/blog/web-app-websockets-nodejs
 import WebSocket, { WebSocketServer } from 'ws';
 import EventEmitter from 'events';
+import crypto from 'crypto';
 
 // main class
 class PeerGroup extends EventEmitter {
@@ -11,6 +12,11 @@ class PeerGroup extends EventEmitter {
 		this.peers = new Map(); // move to external Peer class?
 		this.peerList = {};
 	}
+
+    getShortHash(input) {
+        return crypto.createHash('sha256').update(input).digest('hex').substring(0, 6);
+    }
+
 	startServer(spec) {
 		this.serverSpec = Object.assign({
 			port: 8080,
@@ -70,8 +76,10 @@ class PeerGroup extends EventEmitter {
 	}
 	createPeer(ws, key) {
 		let socket = ws._socket;
+        const alias = this.getShortHash(key);
 		let peer = {
 			key,
+            id: alias,
 			socket: {
 				local: {
 					localAddress    : socket.localAddress,
@@ -84,6 +92,7 @@ class PeerGroup extends EventEmitter {
 		this.emit('createPeer', peer, ws);
 		this.peers.set(ws, peer);
 		this.peerList[key] = ws;
+        this.peerList[alias] = ws; // Register alias in peerList
 		return peer;
 	}
 	deletePeer(ws) {
@@ -91,6 +100,9 @@ class PeerGroup extends EventEmitter {
 			let peer = this.peers.get(ws);
 			if(typeof(this.peerList[peer.key]) != 'undefined') {
 				delete this.peerList[peer.key];
+			}
+			if(typeof(this.peerList[peer.id]) != 'undefined') {
+				delete this.peerList[peer.id];
 			}
 			this.emit('deletePeer', peer, ws);
 			this.peers.delete(ws);

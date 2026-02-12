@@ -1,25 +1,25 @@
 INIT new { ENGINE }
 INIT new { MODEL }
 INIT new { SERVEREMITTER }
-INIT new { PointFactory }
 INIT new { NodeFactory }
 INIT new { LinkFactory }
 INIT new { ZoneFactory }
 INIT new { LayoutFactory }
 INIT new { GroupFactory }
-INIT new { StyleFactory }
+INIT new { StyleFactory: FIRST-CLASS }
 INIT new { RouteFactory }
-INIT new { RouterEngine: MODULAR }
-INIT new { MessageRouter }
-[ ROUTER ] Registering handler for command: tx-entities
-[ ROUTER ] Registering handler for command: system-lock
-[ ROUTER ] Registering handler for command: audit-request
-[ ROUTER ] Registering handler for command: rx-audit-report
-[ ROUTER ] Registering handler for command: rx-entities
-[ ROUTER ] Registering handler for command: delete-entity
-[ ROUTER ] Registering handler for command: log
-[ ROUTER ] Registering handler for command: set
-[ ROUTER ] Registering handler for command: telemetry
+INIT new { ClassFactory: FIRST-CLASS }
+INIT new { RouterEngine: TRI-PLANE }
+INIT new { MessageRouter: TRI-PLANE }
+[ ROUTER ] Registering [ MGMT ] handler: tx-entities
+[ ROUTER ] Registering [ MGMT ] handler: log
+[ ROUTER ] Registering [ MGMT ] handler: set
+[ ROUTER ] Registering [ MGMT ] handler: telemetry
+[ ROUTER ] Registering [ CONTROL ] handler: system-lock
+[ ROUTER ] Registering [ CONTROL ] handler: audit-request
+[ ROUTER ] Registering [ CONTROL ] handler: rx-audit-report
+[ ROUTER ] Registering [ DATA ] handler: rx-entities
+[ ROUTER ] Registering [ DATA ] handler: delete-entity
 INIT new { PeerGroup }
 {}
 SERVER instance launching with name[ server01 : 8081 ]...
@@ -28,117 +28,594 @@ Starting PeerGroup Server...
 	"port": 8081,
 	"host": "0.0.0.0"
 }
-[ SERVER ] Seeding Hilbert Curve Scenario...
-[ STYLEFACTORY ] Created style entity: style-global
-[ REFLECT ]: create style style-global
-Creating new layout in Model: layout-fa7e90
-[ REFLECT ]: create layout layout-fa7e90
-[ NODEFACTORY ] Created node node-31125e at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-31125e
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-916912 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-916912
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-d1870e at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-d1870e
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-1d9233 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-1d9233
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-ca6a95 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-ca6a95
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-6f3881 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-6f3881
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-8f5de4 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-8f5de4
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-6e790b at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-6e790b
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-577cb1 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-577cb1
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-ee5539 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-ee5539
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-4a865a at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-4a865a
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-1a9ae7 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-1a9ae7
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-685f36 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-685f36
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-67ac26 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-67ac26
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-a80453 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-a80453
-[ REFLECT ]: update layout layout-fa7e90
-[ NODEFACTORY ] Created node node-859af4 at { x: 0, y: 0 }
-Trigger CREATE exist for NODE - executing callback
-[ REFLECT ]: create node node-859af4
-[ REFLECT ]: update layout layout-fa7e90
-Creating new ROUTE in Model: route-35eb00
-[ REFLECT ]: create route route-35eb00
-[ SERVER ] Controller Ready.
-[ API ] REST Gateway active on port 4041
-[ L2COMPILER ] Compiling Symbolic IR...
-[ RESOLVER ] Resolving Spatial IR...
-[ COMPILER ] Realizing L2 -> L3 Visual Substrate...
-INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:36494
+[ SERVER ] Booting System State...
+[ STYLEFACTORY ] Created style: style-global
+[ STYLEFACTORY ] Created style: style-node-default
+[ STYLEFACTORY ] Created style: style-link-default
+[ SYSTEM ] API Gateway Active on Port 4041
+[ SYSTEM ] Distributed Soul Active via RouterDataplane
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:38886
 IN: WebSocket readyState[1] successfully connected
-New peer [127.0.0.1:36494] created!
-[ CONTROL ] tx-entities -> RESOLVING L1 FOR CLIENT...
-[ TELEMETRY ] Received from 127.0.0.1:36494: { viewport: { w: 2560, h: 1319 } }
+New peer [127.0.0.1:38886] created!
+[ MGMT ] tx-entities -> RESOLVING L1 FOR CLIENT...
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L3RESOLVER ] Settling Spatial Geometry...
+Creating new layout in Model: layout-a54a74
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L3RESOLVER ] Settling Spatial Geometry...
+[ MGMT ] tx-entities -> RESOLVING L1 FOR CLIENT...
 WebSocket [xx] terminated
-Old peer [127.0.0.1:36494] deleted!
-INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:36630
+Old peer [127.0.0.1:38886] deleted!
+[ MODEL ] Clearing all entities...
+ - Clearing 0 items from node factory.
+ - Clearing 0 items from link factory.
+ - Clearing 0 items from zone factory.
+ - Clearing 1 items from layout factory.
+ - Clearing 0 items from group factory.
+ - Clearing 3 items from style factory.
+   ⇶ Skipping system style: style-global
+   ⇶ Skipping system style: style-node-default
+   ⇶ Skipping system style: style-link-default
+ - Clearing 0 items from route factory.
+ - Clearing 0 items from class factory.
+[ NODEFACTORY ] Created node node-65ddf4
+Trigger CREATE exist for NODE - executing callback
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L3RESOLVER ] Settling Spatial Geometry...
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L3RESOLVER ] Settling Spatial Geometry...
+[ COMPILER ] Realizing L3 -> L4 Visual Substrate...
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L3RESOLVER ] Settling Spatial Geometry...
+[ COMPILER ] Realizing L3 -> L4 Visual Substrate...
+[ MODEL ] Clearing all entities...
+ - Clearing 1 items from node factory.
+Trigger DELETE exist for NODE - executing callback
+ - Clearing 0 items from link factory.
+ - Clearing 0 items from zone factory.
+ - Clearing 0 items from layout factory.
+ - Clearing 0 items from group factory.
+ - Clearing 3 items from style factory.
+   ⇶ Skipping system style: style-global
+   ⇶ Skipping system style: style-node-default
+   ⇶ Skipping system style: style-link-default
+ - Clearing 0 items from route factory.
+ - Clearing 0 items from class factory.
+[ NODEFACTORY ] Created node node-fd5322
+Trigger CREATE exist for NODE - executing callback
+INIT new { NodeFactory }
+[ NODEFACTORY ] Created node node-fd5322
+Trigger CREATE exist for NODE - executing callback
+[ MODEL ] Clearing all entities...
+ - Clearing 1 items from node factory.
+Trigger DELETE exist for NODE - executing callback
+ - Clearing 0 items from link factory.
+ - Clearing 0 items from zone factory.
+ - Clearing 0 items from layout factory.
+ - Clearing 0 items from group factory.
+ - Clearing 3 items from style factory.
+   ⇶ Skipping system style: style-global
+   ⇶ Skipping system style: style-node-default
+   ⇶ Skipping system style: style-link-default
+ - Clearing 0 items from route factory.
+ - Clearing 0 items from class factory.
+[ NODEFACTORY ] Created node node-d2bbce
+Trigger CREATE exist for NODE - executing callback
+Trigger UPDATE exist for NODE - executing callback
+[ MODEL ] Clearing all entities...
+ - Clearing 1 items from node factory.
+Trigger DELETE exist for NODE - executing callback
+ - Clearing 0 items from link factory.
+ - Clearing 0 items from zone factory.
+ - Clearing 0 items from layout factory.
+ - Clearing 0 items from group factory.
+ - Clearing 3 items from style factory.
+   ⇶ Skipping system style: style-global
+   ⇶ Skipping system style: style-node-default
+   ⇶ Skipping system style: style-link-default
+ - Clearing 0 items from route factory.
+ - Clearing 0 items from class factory.
+[ MODEL ] Additive Import Initiated...
+[ NODEFACTORY ] Created node node-a749df
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-8f2ff5
+Trigger CREATE exist for NODE - executing callback
+Creating new layout in Model: layout-c79607
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+[ MODEL ] Clearing all entities...
+ - Clearing 0 items from node factory.
+ - Clearing 0 items from link factory.
+ - Clearing 0 items from zone factory.
+ - Clearing 0 items from layout factory.
+ - Clearing 0 items from group factory.
+ - Clearing 3 items from style factory.
+   ⇶ Skipping system style: style-global
+   ⇶ Skipping system style: style-node-default
+   ⇶ Skipping system style: style-link-default
+ - Clearing 0 items from route factory.
+ - Clearing 0 items from class factory.
+[ MODEL ] Destructive Load Initiated...
+[ MODEL ] Clearing all entities...
+ - Clearing 0 items from node factory.
+ - Clearing 0 items from link factory.
+ - Clearing 0 items from zone factory.
+ - Clearing 0 items from layout factory.
+ - Clearing 0 items from group factory.
+ - Clearing 3 items from style factory.
+   ⇶ Skipping system style: style-global
+   ⇶ Skipping system style: style-node-default
+   ⇶ Skipping system style: style-link-default
+ - Clearing 0 items from route factory.
+ - Clearing 0 items from class factory.
+[ NODEFACTORY ] Created node node-398c20
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-f0b65c
+Trigger CREATE exist for NODE - executing callback
+Creating new layout in Model: layout-a6fc36
+[ MODEL ] Clearing all entities...
+ - Clearing 2 items from node factory.
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+ - Clearing 0 items from link factory.
+ - Clearing 0 items from zone factory.
+ - Clearing 1 items from layout factory.
+ - Clearing 0 items from group factory.
+ - Clearing 3 items from style factory.
+   ⇶ Skipping system style: style-global
+   ⇶ Skipping system style: style-node-default
+   ⇶ Skipping system style: style-link-default
+ - Clearing 0 items from route factory.
+ - Clearing 0 items from class factory.
+[ MODEL ] Clearing all entities...
+ - Clearing 0 items from node factory.
+ - Clearing 0 items from link factory.
+ - Clearing 0 items from zone factory.
+ - Clearing 0 items from layout factory.
+ - Clearing 0 items from group factory.
+ - Clearing 3 items from style factory.
+   ⇶ Skipping system style: style-global
+   ⇶ Skipping system style: style-node-default
+   ⇶ Skipping system style: style-link-default
+ - Clearing 0 items from route factory.
+ - Clearing 0 items from class factory.
+[ NODEFACTORY ] Created node node-44e1de
+Trigger CREATE exist for NODE - executing callback
+[ MODEL ] Clearing all entities...
+ - Clearing 1 items from node factory.
+Trigger DELETE exist for NODE - executing callback
+ - Clearing 0 items from link factory.
+ - Clearing 0 items from zone factory.
+ - Clearing 0 items from layout factory.
+ - Clearing 0 items from group factory.
+ - Clearing 3 items from style factory.
+   ⇶ Skipping system style: style-global
+   ⇶ Skipping system style: style-node-default
+   ⇶ Skipping system style: style-link-default
+ - Clearing 0 items from route factory.
+ - Clearing 0 items from class factory.
+[ NODEFACTORY ] Created node node-e262aa
+Trigger CREATE exist for NODE - executing callback
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:38972
 IN: WebSocket readyState[1] successfully connected
-New peer [127.0.0.1:36630] created!
-[ CONTROL ] tx-entities -> RESOLVING L1 FOR CLIENT...
-[ TELEMETRY ] Received from 127.0.0.1:36630: { viewport: { w: 2560, h: 1319 } }
-[ L2COMPILER ] Compiling Symbolic IR...
-[ RESOLVER ] Resolving Spatial IR...
-[ COMPILER ] Realizing L2 -> L3 Visual Substrate...
-[ L2COMPILER ] Compiling Symbolic IR...
-[ RESOLVER ] Resolving Spatial IR...
-[ COMPILER ] Realizing L2 -> L3 Visual Substrate...
-[ REFLECT ]: update layout layout-fa7e90
-[ L2COMPILER ] Compiling Symbolic IR...
-[ RESOLVER ] Resolving Spatial IR...
-[ COMPILER ] Realizing L2 -> L3 Visual Substrate...
+New peer [127.0.0.1:38972] created!
+[ MGMT ] tx-entities -> RESOLVING L1 FOR CLIENT...
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L3RESOLVER ] Settling Spatial Geometry...
+Creating new layout in Model: layout-3bf0c9
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+[ L3RESOLVER ] Settling Spatial Geometry...
+[ MGMT ] tx-entities -> RESOLVING L1 FOR CLIENT...
 WebSocket [xx] terminated
-Old peer [127.0.0.1:36630] deleted!
-INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:40882
+Old peer [127.0.0.1:38972] deleted!
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:38978
 IN: WebSocket readyState[1] successfully connected
-New peer [127.0.0.1:40882] created!
-[ CONTROL ] tx-entities -> RESOLVING L1 FOR CLIENT...
-[ TELEMETRY ] Received from 127.0.0.1:40882: { viewport: { w: 2560, h: 1319 } }
+New peer [127.0.0.1:38978] created!
+[ MGMT ] tx-entities -> RESOLVING L1 FOR CLIENT...
+[ NODEFACTORY ] Created node node-c949b4
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-e775fa
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-60a028
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-d36f4a
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-255a81
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-c68024
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-e2875a
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-82f3cb
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-0a3ba4
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-8dfac2
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-b14496
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-91fa47
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-7fb6a4
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-32df5f
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-cfccb7
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-abde20
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-cd1a9f
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-2c8838
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-03121f
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-6887e8
+Trigger CREATE exist for NODE - executing callback
+[ MODEL ] Additive Import Initiated...
+[ NODEFACTORY ] Created node node-b80689
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-8d6a5a
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-03b3b8
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-93f89e
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-bc34e2
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-681e6a
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-804e54
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-f46e3c
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-6a6ffa
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-2e102f
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-61aba6
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-342e56
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-f2c125
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-2a758f
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-a5ff66
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-fd83ce
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-46277a
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-fa8a1e
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-385745
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-a0f660
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-133bad
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-104033
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-17e440
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-3e2bee
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-5c3bea
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-ba9967
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-1cfcd9
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-7e461f
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-505c60
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-0adaf2
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-8f1437
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-12a307
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-af6581
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-1974cf
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-7cfec9
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-a407e7
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-512aa1
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-ca985c
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-675759
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-1c6f2f
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-89c87b
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-840400
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-e42813
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-035e26
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-e2e502
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-111cff
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-ef3630
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-bf5e14
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-730476
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-25fc69
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-45fc56
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-87c233
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-0c12a9
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-68cb35
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-254684
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-fa1165
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-b89364
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-b09aa7
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-56f63e
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-3ae20d
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-0262da
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-a9b521
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-ac0130
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-693bf6
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-2f18f5
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-b1570f
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-e243e6
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-f6f029
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-89434f
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-b2aeb1
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-915449
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-ef34a7
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-5d9f50
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-e57d2c
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-f8506e
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-707d2c
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-78fd99
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-7efde4
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-066c4c
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-899b93
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-6a05d1
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-d7e478
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-783da3
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-139023
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-2c5dc2
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-2af658
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-eaaa3d
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-3c39b9
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-224359
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-cbcf87
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-0597e9
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-cbbb88
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-cb4d08
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-62ccbc
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-888a00
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-445dd9
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-310991
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-b2f07f
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-7a9171
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-337f83
+Trigger CREATE exist for NODE - executing callback
+Creating new layout in Model: layout-4bb5ae
 WebSocket [xx] terminated
-Old peer [127.0.0.1:40882] deleted!
-INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:41656
+Old peer [127.0.0.1:38978] deleted!
+[ MODEL ] Clearing all entities...
+ - Clearing 121 items from node factory.
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+Trigger DELETE exist for NODE - executing callback
+ - Clearing 0 items from link factory.
+ - Clearing 0 items from zone factory.
+ - Clearing 2 items from layout factory.
+ - Clearing 0 items from group factory.
+ - Clearing 3 items from style factory.
+   ⇶ Skipping system style: style-global
+   ⇶ Skipping system style: style-node-default
+   ⇶ Skipping system style: style-link-default
+ - Clearing 0 items from route factory.
+ - Clearing 0 items from class factory.
+[ MODEL ] Additive Import Initiated...
+[ STYLEFACTORY ] Created style: style-infra-zone
+[ STYLEFACTORY ] Created style: style-infra-dock
+[ NODEFACTORY ] Created node node-58cad4
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-9926ef
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-f6657e
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-8e0909
+Trigger CREATE exist for NODE - executing callback
+[ NODEFACTORY ] Created node node-5b194e
+Trigger CREATE exist for NODE - executing callback
+Creating new layout in Model: layout-840268
+Creating new zone in Model: zone-df7b56
+Trigger CREATE exist for ZONE - executing callback
+[ L2COMPILER ] Compiling Symbolic IR & Graph (Sovereign Edition)...
+INBOUND connectSocket KEY: <127.0.0.1:8081-127.0.0.1:39068
 IN: WebSocket readyState[1] successfully connected
-New peer [127.0.0.1:41656] created!
-[ CONTROL ] tx-entities -> RESOLVING L1 FOR CLIENT...
-[ TELEMETRY ] Received from 127.0.0.1:41656: { viewport: { w: 2560, h: 1319 } }
+New peer [127.0.0.1:39068] created!
+[ MGMT ] tx-entities -> RESOLVING L1 FOR CLIENT...
 WebSocket [xx] terminated
-Old peer [127.0.0.1:41656] deleted!
+Old peer [127.0.0.1:39068] deleted!

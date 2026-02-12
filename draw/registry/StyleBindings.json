@@ -1,0 +1,9 @@
+{
+  "bindings": [
+    { "match": { "kind": "node" }, "styles": ["style-node-default"] },
+    { "match": { "kind": "link" }, "styles": ["style-link-default"] },
+    { "match": { "kind": "route" }, "styles": ["style-link-default"] },
+    { "match": { "tags": { "state": "error" } }, "styles": ["style-critical"] },
+    { "match": { "tags": { "state": "ok" } }, "styles": ["style-success"] }
+  ]
+}

@@ -8,7 +8,10 @@ class LayoutFactory {
     constructor(options = {}) {
         console.log('INIT new { LayoutFactory }');
         this.state = {};
-        this.trigger = options.trigger || {};
+        this.trigger = null;
+        if (typeof options.trigger === 'function') {
+            this.trigger = options.trigger;
+        }
         this.root = {};
     }
 
@@ -31,19 +34,13 @@ class LayoutFactory {
         if (!this.state[id]) {
             this.state[id] = {
                 id,
+                name: spec.name || null,
                 kind: 'layout',
-                type: spec.type || 'grid',
-                pos: spec.pos || { x: 0, y: 0 },
-                config: Object.assign({
-                    columns: 3,
-                    gap: 60,
-                    padding: 0,
-                    anchor: 'center'
-                }, spec.config),
+                pos: spec.pos,
+                spec: spec.spec || spec.config,
                 members: spec.members || [],
-                tags: Object.assign({
-                    enable: true
-                }, spec.tags)
+                tags: spec.tags,
+                styles: spec.styles || []
             };
 
             console.log('Creating new layout in Model: ' + id);
@@ -58,21 +55,32 @@ class LayoutFactory {
 
     update(id, spec) {
         if (this.state[id]) {
+            if (spec.name) this.state[id].name = spec.name;
             if (spec.pos && typeof spec.pos === 'object') {
                 if (spec.pos.x !== undefined) this.state[id].pos.x = spec.pos.x;
                 if (spec.pos.y !== undefined) this.state[id].pos.y = spec.pos.y;
+                if (spec.pos.anchor !== undefined) this.state[id].pos.anchor = spec.pos.anchor;
+                if (spec.pos.offset !== undefined) this.state[id].pos.offset = spec.pos.offset;
             }
-            if (spec.config && typeof spec.config === 'object') {
-                this.state[id].config = Object.assign(this.state[id].config || {}, spec.config);
+            if (spec.spec && typeof spec.spec === 'object') {
+                this.state[id].spec = Object.assign(this.state[id].spec || {}, spec.spec);
             }
             if (spec.tags && typeof spec.tags === 'object') {
                 this.state[id].tags = Object.assign(this.state[id].tags || {}, spec.tags);
             }
-            if (spec.type) this.state[id].type = spec.type;
             if (spec.members) this.state[id].members = spec.members;
+            if (spec.styles) this.state[id].styles = spec.styles;
 
             if (this.trigger) {
                 this.trigger(this.state[id], 'update');
+                
+                // CASCADING UPDATE: Re-emit all members to sync new positions in L2/L3
+                this.state[id].members.forEach(nodeId => {
+                    const node = this.root.entity.node.state[nodeId];
+                    if (node) {
+                        this.root.entity.node.trigger(node, 'update');
+                    }
+                });
             }
             return id;
         }

@@ -1,0 +1,320 @@
+[
+  {
+    "kind": "style",
+    "spec": {
+      "props": {
+        "--icon-color": "#aed581"
+      }
+    },
+    "name": "style-node-default"
+  },
+  {
+    "kind": "style",
+    "spec": {
+      "props": {
+        "--link-color": "#ff7043"
+      }
+    },
+    "name": "style-link-default"
+  },
+  {
+    "kind": "node",
+    "type": "host",
+    "tags": {
+      "enable": true
+    },
+    "name": "infra-host"
+  },
+  {
+    "kind": "node",
+    "type": "router",
+    "tags": {
+      "enable": true
+    },
+    "name": "infra-router"
+  },
+  {
+    "kind": "node",
+    "type": "server",
+    "tags": {
+      "enable": true
+    },
+    "name": "infra-server"
+  },
+  {
+    "kind": "node",
+    "type": "loadbalancer",
+    "tags": {
+      "enable": true
+    },
+    "name": "infra-loadbalancer"
+  },
+  {
+    "kind": "node",
+    "type": "firewall",
+    "tags": {
+      "enable": true
+    },
+    "name": "infra-firewall"
+  },
+  {
+    "kind": "node",
+    "type": "vxlan",
+    "tags": {
+      "enable": true
+    },
+    "name": "infra-vxlan"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-0",
+      "enable": true
+    },
+    "name": "node-5d01df"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-1",
+      "enable": true
+    },
+    "name": "node-a382ca"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-2",
+      "enable": true
+    },
+    "name": "node-7a7bc5"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-3",
+      "enable": true
+    },
+    "name": "node-782b8d"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-4",
+      "enable": true
+    },
+    "name": "node-3a56e6"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-5",
+      "enable": true
+    },
+    "name": "node-a99c57"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-6",
+      "enable": true
+    },
+    "name": "node-ac429a"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-7",
+      "enable": true
+    },
+    "name": "node-610fb8"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-8",
+      "enable": true
+    },
+    "name": "node-96e764"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-9",
+      "enable": true
+    },
+    "name": "node-0587f8"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-10",
+      "enable": true
+    },
+    "name": "node-b6c16c"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-11",
+      "enable": true
+    },
+    "name": "node-3fc7c1"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-12",
+      "enable": true
+    },
+    "name": "node-67bf93"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-13",
+      "enable": true
+    },
+    "name": "node-bc8f8d"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-14",
+      "enable": true
+    },
+    "name": "node-3375a4"
+  },
+  {
+    "kind": "node",
+    "type": "waypoint",
+    "tags": {
+      "label": "H-15",
+      "enable": true
+    },
+    "name": "node-faaec4"
+  },
+  {
+    "kind": "layout",
+    "pos": {
+      "anchor": "top-left",
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "spec": {
+      "type": "grid",
+      "columns": 6,
+      "rows": 1,
+      "gap": 60,
+      "align": "center"
+    },
+    "members": [
+      "infra-host",
+      "infra-router",
+      "infra-server",
+      "infra-loadbalancer",
+      "infra-firewall",
+      "infra-vxlan"
+    ],
+    "tags": {
+      "enable": true
+    },
+    "name": "layout-infra-dock"
+  },
+  {
+    "kind": "layout",
+    "pos": {
+      "x": 400,
+      "y": 400
+    },
+    "spec": {
+      "type": "grid",
+      "columns": 4,
+      "rows": 4,
+      "gap": 60,
+      "align": "center"
+    },
+    "members": [
+      "node-5d01df",
+      "node-a382ca",
+      "node-7a7bc5",
+      "node-782b8d",
+      "node-3a56e6",
+      "node-a99c57",
+      "node-ac429a",
+      "node-610fb8",
+      "node-96e764",
+      "node-0587f8",
+      "node-b6c16c",
+      "node-3fc7c1",
+      "node-67bf93",
+      "node-bc8f8d",
+      "node-3375a4",
+      "node-faaec4"
+    ],
+    "tags": {
+      "enable": true
+    },
+    "name": "layout-hilbert-grid"
+  },
+  {
+    "kind": "zone",
+    "layout": "layout-infra-dock",
+    "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "tags": {
+      "label": "INFRASTRUCTURE DOCK"
+    },
+    "name": "zone-infra"
+  },
+  {
+    "kind": "route",
+    "src": "node-5d01df",
+    "dst": "node-782b8d",
+    "hops": [
+      "node-a382ca",
+      "node-a99c57",
+      "node-3a56e6",
+      "node-96e764",
+      "node-67bf93",
+      "node-bc8f8d",
+      "node-0587f8",
+      "node-b6c16c",
+      "node-3375a4",
+      "node-faaec4",
+      "node-3fc7c1",
+      "node-610fb8",
+      "node-ac429a",
+      "node-7a7bc5"
+    ],
+    "spec": {
+      "radius": 21,
+      "close": false,
+      "debug": true
+    },
+    "name": "route-hilbert-path"
+  }
+]

@@ -1,0 +1,116 @@
+{
+    "node": [
+        {
+            "name": "random-node-1",
+            "type": "waypoint",
+            "tags": {
+                "label": "Start"
+            },
+            "spec": {
+                "radius": 40
+            }
+        },
+        {
+            "name": "random-node-2",
+            "type": "waypoint",
+            "tags": {
+                "label": "Hop 1"
+            },
+            "spec": {
+                "radius": 43
+            }
+        },
+        {
+            "name": "random-node-3",
+            "type": "waypoint",
+            "tags": {
+                "label": "Hop 2"
+            },
+            "spec": {
+                "radius": 26
+            }
+        },
+        {
+            "name": "random-node-4",
+            "type": "waypoint",
+            "tags": {
+                "label": "Hop 3"
+            },
+            "spec": {
+                "radius": 28
+            }
+        },
+        {
+            "name": "random-node-5",
+            "type": "waypoint",
+            "tags": {
+                "label": "Hop 4"
+            },
+            "spec": {
+                "radius": 45
+            }
+        },
+        {
+            "name": "random-node-6",
+            "type": "waypoint",
+            "tags": {
+                "label": "End"
+            },
+            "spec": {
+                "radius": 30
+            }
+        }
+    ],
+    "layout": [
+        {
+            "name": "random-layout",
+            "members": [
+                "random-node-1",
+                "random-node-2",
+                "random-node-3",
+                "random-node-4",
+                "random-node-5",
+                "random-node-6"
+            ],
+            "spec": {
+                "type": "grid",
+                "columns": 3,
+                "gap": 200
+            },
+            "pos": {
+                "anchor": "center"
+            }
+        }
+    ],
+    "route": [
+        {
+            "name": "random-route",
+            "src": "random-node-1",
+            "dst": "random-node-6",
+            "hops": [
+                "random-node-3",
+                "random-node-5",
+                "random-node-2",
+                "random-node-4"
+            ],
+            "spec": {
+                "type": "route"
+            },
+            "styles": [
+                "style-route-random"
+            ]
+        }
+    ],
+    "style": [
+        {
+            "id": "style-route-random",
+            "spec": {
+                "props": {
+                    "stroke": "#FF9800",
+                    "stroke-width": 6,
+                    "fill": "none"
+                }
+            }
+        }
+    ]
+}

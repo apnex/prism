@@ -1,0 +1,190 @@
+[
+  {
+    "type": "waypoint",
+    "name": "h0",
+    "tags": {
+      "label": "h0"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h1",
+    "tags": {
+      "label": "h1"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h2",
+    "tags": {
+      "label": "h2"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h3",
+    "tags": {
+      "label": "h3"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h4",
+    "tags": {
+      "label": "h4"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h5",
+    "tags": {
+      "label": "h5"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h6",
+    "tags": {
+      "label": "h6"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h7",
+    "tags": {
+      "label": "h7"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h8",
+    "tags": {
+      "label": "h8"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h9",
+    "tags": {
+      "label": "h9"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h10",
+    "tags": {
+      "label": "h10"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h11",
+    "tags": {
+      "label": "h11"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h12",
+    "tags": {
+      "label": "h12"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h13",
+    "tags": {
+      "label": "h13"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h14",
+    "tags": {
+      "label": "h14"
+    },
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "name": "h15",
+    "tags": {
+      "label": "h15"
+    },
+    "kind": "node"
+  },
+  {
+    "pos": {
+      "anchor": "center"
+    },
+    "spec": {
+      "type": "grid",
+      "columns": 4,
+      "gap": 120,
+      "align": "center"
+    },
+    "members": [
+      "h0",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6",
+      "h7",
+      "h8",
+      "h9",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "h15"
+    ],
+    "kind": "layout",
+    "name": "hilbert-layout"
+  },
+  {
+    "src": "h0",
+    "dst": "h3",
+    "hops": [
+      "h1",
+      "h5",
+      "h4",
+      "h8",
+      "h12",
+      "h13",
+      "h9",
+      "h10",
+      "h14",
+      "h15",
+      "h11",
+      "h7",
+      "h6",
+      "h2"
+    ],
+    "spec": {
+      "radius": 10,
+      "strict": true
+    },
+    "tags": {
+      "color": "#aed581"
+    },
+    "kind": "route",
+    "name": "hilbert-curve-static"
+  }
+]

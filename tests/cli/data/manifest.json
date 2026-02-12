@@ -1,0 +1,9 @@
+{
+    "node": [
+        { "name": "m1", "type": "waypoint" },
+        { "name": "m2", "type": "waypoint" }
+    ],
+    "layout": [
+        { "name": "test-manifest-layout", "members": ["m1", "m2"], "spec": { "type": "grid", "columns": 2 } }
+    ]
+}

@@ -290,7 +290,8 @@ const Colours = {
 	"mWhite-Icons": "rgba(255, 255, 255, 0.5)",
 	"mWhite-Disabled": "rgba(255, 255, 255, 0.5)",
 	"mWhite-Hint": "rgba(255, 255, 255, 0.5)",
-	"mWhite-Dividers": "rgba(255, 255, 255, 0.12)"
+	"mWhite-Dividers": "rgba(255, 255, 255, 0.12)",
+	"ois-deep-bg": "#101010"
 };
 
 export default Colours;

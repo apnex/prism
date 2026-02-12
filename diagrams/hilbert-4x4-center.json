@@ -1,0 +1,187 @@
+[
+  {
+    "type": "grid",
+    "pos": {
+      "anchor": "center"
+    },
+    "config": {
+      "columns": 4,
+      "rows": 4,
+      "gap": 100,
+      "anchor": "center"
+    },
+    "members": [
+      "h2-node-0",
+      "h2-node-1",
+      "h2-node-14",
+      "h2-node-15",
+      "h2-node-3",
+      "h2-node-2",
+      "h2-node-13",
+      "h2-node-12",
+      "h2-node-4",
+      "h2-node-7",
+      "h2-node-8",
+      "h2-node-11",
+      "h2-node-5",
+      "h2-node-6",
+      "h2-node-9",
+      "h2-node-10"
+    ],
+    "name": "layout-hilbert-4x4",
+    "kind": "layout"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-0"
+    },
+    "name": "h2-node-0",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-1"
+    },
+    "name": "h2-node-1",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-2"
+    },
+    "name": "h2-node-2",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-3"
+    },
+    "name": "h2-node-3",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-4"
+    },
+    "name": "h2-node-4",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-5"
+    },
+    "name": "h2-node-5",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-6"
+    },
+    "name": "h2-node-6",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-7"
+    },
+    "name": "h2-node-7",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-8"
+    },
+    "name": "h2-node-8",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-9"
+    },
+    "name": "h2-node-9",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-10"
+    },
+    "name": "h2-node-10",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-11"
+    },
+    "name": "h2-node-11",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-12"
+    },
+    "name": "h2-node-12",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-13"
+    },
+    "name": "h2-node-13",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-14"
+    },
+    "name": "h2-node-14",
+    "kind": "node"
+  },
+  {
+    "type": "waypoint",
+    "tags": {
+      "label": "H-15"
+    },
+    "name": "h2-node-15",
+    "kind": "node"
+  },
+  {
+    "src": "h2-node-0",
+    "dst": "h2-node-15",
+    "hops": [
+      "h2-node-1",
+      "h2-node-2",
+      "h2-node-3",
+      "h2-node-4",
+      "h2-node-5",
+      "h2-node-6",
+      "h2-node-7",
+      "h2-node-8",
+      "h2-node-9",
+      "h2-node-10",
+      "h2-node-11",
+      "h2-node-12",
+      "h2-node-13",
+      "h2-node-14"
+    ],
+    "config": {
+      "radius": 20
+    },
+    "name": "route-hilbert-4x4",
+    "kind": "route"
+  }
+]

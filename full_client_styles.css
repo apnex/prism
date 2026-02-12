@@ -1,0 +1,44 @@
+/* PRISM MANAGED STYLESHEET */
+
+.canvas-bg {
+	background-color: var(--background);
+	fill: var(--background);
+}
+text {
+	pointer-events: none;
+}
+.hollow {
+	fill: var(--fill, var(--background));
+	stroke: var(--icon-color, var(--icon));
+}
+.solid {
+	fill: var(--icon-color, var(--icon));
+	stroke: var(--icon-color, var(--icon));
+}
+.outline {
+	fill: var(--fill, var(--background));
+	fill-opacity: var(--outer-fill-opacity, 1);
+	stroke: var(--icon-color, var(--outer));
+}
+.handle-debug {
+	fill: var(--background);
+	stroke: #d84315;
+	stroke-width: 2;
+	opacity: 1;
+}
+.anchor-l1 {
+	fill: var(--anchorL1);
+}
+.zone {
+	rx: 5px;
+}
+.group {
+	rx: 5px;
+}
+
+.link {
+	fill: none;
+	stroke: var(--link-color);
+	stroke-width: 10;
+}
+

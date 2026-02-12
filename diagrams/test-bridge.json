@@ -1,0 +1,19 @@
+[
+  {
+    "kind": "route",
+    "src": "infra-router",
+    "dst": "node-a99c57",
+    "hops": [
+      "infra-firewall"
+    ],
+    "config": {
+      "radius": 30,
+      "debug": true
+    },
+    "tags": {
+      "color": "#00e5ff",
+      "label": "CROSS-DOMAIN BRIDGE"
+    },
+    "name": "route-bridge-test"
+  }
+]

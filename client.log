@@ -1,0 +1,29 @@
+[33mStarting up http-server, serving [39m[36m./[39m[33m[39m
+[33mAvailable on:[39m
+  http://127.0.0.1:[32m8080[39m
+  http://100.124.199.41:[32m8080[39m
+Hit CTRL-C to stop the server
+[2026-02-12T04:49:34.256Z]  "[36mGET[39m [36m/draw/ui/index.html[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.297Z]  "[36mGET[39m [36m/.well-known/appspecific/com.chrome.devtools.json[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.299Z]  "[31mGET[39m [31m/.well-known/appspecific/com.chrome.devtools.json[39m" Error ([31m404[39m): "[31mNot found[39m"
+[2026-02-12T04:49:34.315Z]  "[36mGET[39m [36m/draw/lib/ky.min.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.320Z]  "[36mGET[39m [36m/draw/core/Main.js?v=6[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.332Z]  "[36mGET[39m [36m/draw/sync/network/NetworkManager.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.336Z]  "[36mGET[39m [36m/draw/core/Engineer.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.339Z]  "[36mGET[39m [36m/draw/core/Director.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.345Z]  "[36mGET[39m [36m/draw/painter/Painter.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.349Z]  "[36mGET[39m [36m/draw/core/L3Model.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.352Z]  "[36mGET[39m [36m/draw/core/L2Compiler.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.355Z]  "[36mGET[39m [36m/draw/registry/BlueprintsRegistry.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.360Z]  "[36mGET[39m [36m/draw/shared/kernel/L3Kernel.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.364Z]  "[36mGET[39m [36m/draw/shared/kernel/L3Integrity.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.367Z]  "[36mGET[39m [36m/draw/registry/StyleBindings.json[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.369Z]  "[36mGET[39m [36m/draw/shared/kernel/L3Substrate.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.371Z]  "[36mGET[39m [36m/draw/shared/kernel/L2Selector.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.374Z]  "[36mGET[39m [36m/draw/shared/kernel/L3Resolver.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.377Z]  "[36mGET[39m [36m/draw/shared/kernel/L3Stylist.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.382Z]  "[36mGET[39m [36m/draw/shared/kernel/L3Fabric.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.384Z]  "[36mGET[39m [36m/draw/shared/kernel/L3Dock.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.386Z]  "[36mGET[39m [36m/draw/shared/kernel/L3Policy.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.388Z]  "[36mGET[39m [36m/draw/shared/kernel/L3PathFinder.js[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+[2026-02-12T04:49:34.402Z]  "[36mGET[39m [36m/draw/ui/favicon.svg[39m" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"

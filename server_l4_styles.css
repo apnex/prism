@@ -1,0 +1,133 @@
+<style id="style-global">
+
+.canvas-bg {
+	background-color: var(--background);
+	fill: var(--background);
+}
+text {
+	pointer-events: none;
+}
+.hollow {
+	fill: var(--fill, var(--background));
+	stroke: var(--icon-color, var(--icon));
+}
+.solid {
+	fill: var(--icon-color, var(--icon));
+	stroke: var(--icon-color, var(--icon));
+}
+.outline {
+	fill: var(--fill, var(--background));
+	fill-opacity: var(--outer-fill-opacity, 1);
+	stroke: var(--icon-color, var(--outer));
+}
+.handle-debug {
+	fill: var(--background);
+	stroke: #d84315;
+	stroke-width: 2;
+	opacity: 1;
+}
+.anchor-l1 {
+	fill: var(--anchorL1);
+}
+.zone {
+	rx: 5px;
+}
+.group {
+	rx: 5px;
+}
+
+
+:root {
+	--background: #101010;
+	--fill: #101010;
+	--icon: #aed581;
+	--link-color: #ff7043;
+	--kinetic-speed: 400ms;
+	--canvas: #101010;
+	--grid: #424242;
+	--gridline: #c5cae9;
+	--anchor: #424242;
+	--anchorL1: #5c6bc0;
+	--anchorL2: #66bb6a;
+	--anchorL3: #ffa726;
+	--link: #ff7043;
+	--zone: #c5cae9;
+	--zoneActive: #aed581;
+	--zoneDelete: #e57373;
+	--group: #ffa726;
+	--panel: #424242;
+	--text: #ffffff;
+	--error: #e57373;
+	--warn: #fff176;
+	--info: #4fc3f7;
+	--success: #aed581;
+}
+.node {
+	fill: none;
+}
+.link {
+	fill: none;
+	stroke: var(--link-color);
+	stroke-width: 10;
+}
+.route {
+	fill: none;
+	stroke: var(--link-color);
+	stroke-width: 10;
+}
+.waypoint {
+	fill: none;
+	stroke: var(--icon);
+	stroke-dasharray: 2 2;
+}
+.zone {
+	stroke: var(--zone);
+	stroke-width: 3;
+	fill: var(--zone);
+	fill-opacity: 0.3;
+}
+.group {
+	stroke: var(--group);
+	stroke-width: 2;
+	fill: none;
+	stroke-dasharray: 4 4;
+}
+.label {
+	fill: #ffffff;
+	stroke: #000000;
+	stroke-width: 0.3px;
+	font-size: 12px;
+	text-anchor: middle;
+	font-family: monospace;
+}
+.cell {
+	fill: var(--anchor);
+	stroke: none;
+	opacity: 0.5;
+}
+.anchor-l0 {
+	fill: var(--anchor);
+}
+.anchor-l1 {
+	fill: var(--anchorL1);
+}
+.anchor-l2 {
+	fill: var(--anchorL2);
+}
+.anchor-l3 {
+	fill: var(--anchorL3);
+}
+.status-occupied {
+	opacity: 0.5;
+}
+.status-empty {
+	opacity: 0.5;
+}
+.layout {
+	fill: none;
+	stroke: none;
+}
+.l3-style-6d6fcabd {
+	icon-color: #aed581;
+}
+</style>

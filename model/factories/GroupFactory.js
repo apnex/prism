@@ -1,21 +1,17 @@
 /*
-GroupFactory.js
+lab/prism/model/factories/GroupFactory.js
 Manages Group entities at the L1 Semantic layer.
-Groups act as elastic envelopes for node sets.
+v2.0: Decoupled Identity.
 */
 
 class GroupFactory {
     constructor(options = {}) {
         console.log('INIT new { GroupFactory }');
         this.state = {};
-        this.trigger = options.trigger || {};
-        this.root = {};
-    }
-
-    newId() {
-        let dec = Math.round(Math.random() * 16777215);
-        let hex = Number(dec).toString(16).padStart(6, '0');
-        return hex;
+        this.trigger = null;
+        if (typeof options.trigger === 'function') {
+            this.trigger = options.trigger;
+        }
     }
 
     get() {
@@ -23,26 +19,20 @@ class GroupFactory {
     }
 
     create(spec, options = {}) {
-        let id = 'group-' + this.newId();
-        if (options.overrideId) {
-            id = options.overrideId;
-        }
+        let id = options.overrideId || (this.root && this.root.id ? this.root.id.generate('group') : 'group-' + Math.random().toString(16).slice(2, 8));
 
         if (!this.state[id]) {
             this.state[id] = {
                 id,
+                name: spec.name || null,
                 kind: 'group',
                 members: spec.members || [],
-                config: Object.assign({
-                    padding: 25
-                }, spec.config),
-                tags: Object.assign({
-                    enable: true,
-                    label: spec.label || ''
-                }, spec.tags)
+                spec: spec.spec || spec.config,
+                tags: spec.tags,
+                styles: spec.styles || []
             };
 
-            console.log(`Creating new group in Model: ${id} with ${spec.members.length} members`);
+            console.log(`Creating new group in Model: ${id} with ${spec.members?.length || 0} members`);
             if (this.trigger) {
                 this.trigger(this.state[id], 'create');
             }
@@ -52,7 +42,12 @@ class GroupFactory {
 
     update(id, spec) {
         if (this.state[id]) {
-            Object.assign(this.state[id], spec);
+            if (spec.name) this.state[id].name = spec.name;
+            if (spec.members) this.state[id].members = spec.members;
+            if (spec.spec) this.state[id].spec = Object.assign(this.state[id].spec || {}, spec.spec);
+            if (spec.tags) this.state[id].tags = Object.assign(this.state[id].tags || {}, spec.tags);
+            if (spec.styles) this.state[id].styles = spec.styles;
+            
             if (this.trigger) {
                 this.trigger(this.state[id], 'update');
             }

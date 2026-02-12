@@ -1,23 +1,28 @@
-import engFactory from './Engineer.js';
-import networkFactory from '../../sync/network/NetworkManager.js';
-import directorFactory from './Director.js';
-
 /*
-MAIN: The L2-Mirror Bootloader
-Responsibility: 
-1. Initialize the L2-compliant Engineer and Director.
-2. Bind the L2 Network Stream.
-3. Initiate the bootstrap sequence.
+Main.js
+The entry point for the PRISM Visual Client.
+Responsibility: Orchestrate the initialization of the Network, Engineer, and Director.
 */
 
+import networkFactory from '../sync/network/NetworkManager.js';
+import engineerFactory from './Engineer.js';
+import directorFactory from './Director.js';
+
+console.log('◈ PRISM CLIENT BOOTSTRAP ◈');
+
+// 1. Initialize Network Layer
 const network = networkFactory('ws://localhost:8081');
-const draw = engFactory();
-const director = directorFactory(draw, network);
 
-// Bind Network Stream (L2-Only)
-network.subscribe((message) => {
-    director.handleRemote(message);
-});
+// 2. Initialize Engineering Layer (L3 -> L4 Realizer)
+const engineer = engineerFactory(network);
 
-// Start System
+// 3. Initialize Direction Layer (Reactive Orchestrator)
+const director = directorFactory(engineer, network);
+
+// 4. Wire the Dataplane
+network.subscribe(msg => director.handleRemote(msg));
+
+// 5. Ignite the Stack
 director.bootstrap();
+
+window.director = director; // For console debugging

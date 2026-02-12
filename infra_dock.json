@@ -1,0 +1,36 @@
+{
+    "node": [
+        { "name": "infra-srv-1", "type": "server", "tags": { "label": "SRV-01" }, "styles": ["style-infra-dock"] },
+        { "name": "infra-srv-2", "type": "server", "tags": { "label": "SRV-02" }, "styles": ["style-infra-dock"] },
+        { "name": "infra-srv-3", "type": "server", "tags": { "label": "SRV-03" }, "styles": ["style-infra-dock"] },
+        { "name": "infra-rtr-1", "type": "router", "tags": { "label": "RTR-01" }, "styles": ["style-infra-dock"] },
+        { "name": "infra-fw-1", "type": "firewall", "tags": { "label": "FW-01" }, "styles": ["style-infra-dock"] }
+    ],
+    "layout": [
+        {
+            "name": "infra-dock",
+            "members": ["infra-srv-1", "infra-srv-2", "infra-srv-3", "infra-rtr-1", "infra-fw-1"],
+            "spec": { "type": "stack-h", "gap": 80, "padding": 20 },
+            "pos": { "anchor": "top" },
+            "styles": ["style-infra-dock"]
+        }
+    ],
+    "zone": [
+        {
+            "name": "infra-background",
+            "layout": "infra-dock",
+            "cells": [0, 1, 2, 3, 4],
+            "styles": ["style-infra-zone"]
+        }
+    ],
+    "style": [
+        {
+            "id": "style-infra-zone",
+            "spec": { "props": { "fill": "#263238", "fill-opacity": 0.8, "stroke": "#37474F", "stroke-width": 2, "rx": 10, "ry": 10 } }
+        },
+        {
+            "id": "style-infra-dock",
+            "spec": { "props": { "--icon-color": "#81D4FA" } }
+        }
+    ]
+}

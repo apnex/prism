@@ -1,53 +1,44 @@
+// main class
 class LinkFactory {
 	constructor(options = {}) {
 		console.log('INIT new { LinkFactory }');
 		this.state = {}
-		this.trigger = {};
-		this.root = {};
-		if(options.trigger) { // set callbacks
+		this.trigger = null;
+		if(typeof options.trigger === 'function') { // set callbacks
 			this.trigger = options.trigger;
 		}
+		this.root = {};
 	}
-	newId() {
-		let dec = Math.round(Math.random() * 16777215); // 000000-FFFFFF
-		let hex = Number(dec).toString(16).padStart(6, '0');
-		return hex;
-        }
 	get() {
 		return Object.values(this.state);
-        }
+    }
 	create(spec, options = {}) {
-		let points = this.root.entity.point.state;
-		let nodes = this.root.entity.node.state;
-		let id = 'link-' + this.newId();
-		console.log('Creating new LINK in Model: ' + id);
-		if(options.overrideId) {
-			id = options.overrideId;
-		}
-		if(!this.state[id]) {
-			console.log('Creating new LINK in Model - not exists: ' + id);
+		let state = this.state;
+        let id = options.overrideId || (this.root && this.root.id ? this.root.id.generate('link') : 'link-' + Math.random().toString(16).slice(2, 8));
+
+		if(!state[id]) { // create if notExist
 			let { src, dst } = spec;
 			if(src != dst) {
-				this.state[id] = {
-					id,
+				state[id] = {
+					"id"	: id,
+                    "name"  : spec.name || null,
 					"kind"	: 'link',
-					"type"	: 'active',
 					"src"	: src,
 					"dst"	: dst,
-					"tags"	: Object.assign({
-						enable: true
-					}, spec.tags)
+					"tags"	: spec.tags,
+                    "spec"  : spec.spec,
+					"styles": spec.styles || []
 				};
-
 				if(this.trigger) {
 					console.log('Trigger CREATE exists for LINK - executing callback');
 					this.trigger(this.state[id], 'create');
 				}
-				return id;
+                return id;
 			}
 		} else {
 			console.log('Link: [ ' + id + ' ] already exists!');
 		}
+		return id;
 	}
 	delete(id) {
 		if(this.state[id]) {
@@ -62,12 +53,14 @@ class LinkFactory {
 	update(id, spec) {
 		let state = this.state;
 		if(state[id]) {
+            if (spec.name) state[id].name = spec.name;
 			if (spec.src) state[id].src = spec.src;
 			if (spec.dst) state[id].dst = spec.dst;
-			if (spec.type) state[id].type = spec.type;
-			if (spec.tags && typeof spec.tags === 'object') {
-				state[id].tags = Object.assign(state[id].tags || {}, spec.tags);
-			}
+            if (spec.spec) state[id].spec = Object.assign(state[id].spec || {}, spec.spec);
+            if (spec.tags && typeof spec.tags === 'object') {
+                state[id].tags = Object.assign(state[id].tags || {}, spec.tags);
+            }
+			if (spec.styles) state[id].styles = spec.styles;
 			if (this.trigger) {
 				console.log('Trigger UPDATE exist for LINK - executing callback');
 				this.trigger(state[id], 'update');

@@ -1,0 +1,75 @@
+[
+  {
+    "name": "infrastructure-dock",
+    "pos": {
+      "anchor": "top",
+      "offset": {
+        "x": 0,
+        "y": 50
+      }
+    },
+    "spec": {
+      "type": "grid",
+      "columns": 6,
+      "gap": 80,
+      "anchor": "center"
+    },
+    "members": [
+      "infra-1",
+      "infra-2",
+      "infra-3",
+      "infra-4",
+      "infra-5",
+      "infra-6"
+    ],
+    "kind": "layout"
+  },
+  {
+    "spec": {
+      "type": "host",
+      "label": "Host 1"
+    },
+    "name": "infra-1",
+    "kind": "node"
+  },
+  {
+    "spec": {
+      "type": "router",
+      "label": "Router 1"
+    },
+    "name": "infra-2",
+    "kind": "node"
+  },
+  {
+    "spec": {
+      "type": "server",
+      "label": "Server 1"
+    },
+    "name": "infra-3",
+    "kind": "node"
+  },
+  {
+    "spec": {
+      "type": "firewall",
+      "label": "Firewall 1"
+    },
+    "name": "infra-4",
+    "kind": "node"
+  },
+  {
+    "spec": {
+      "type": "loadbalancer",
+      "label": "LB 1"
+    },
+    "name": "infra-5",
+    "kind": "node"
+  },
+  {
+    "spec": {
+      "type": "vxlan",
+      "label": "VXLAN 1"
+    },
+    "name": "infra-6",
+    "kind": "node"
+  }
+]

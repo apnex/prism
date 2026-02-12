@@ -1,0 +1,819 @@
+[
+  {
+    "name": "hilbert-core",
+    "pos": {
+      "anchor": "center"
+    },
+    "spec": {
+      "type": "grid",
+      "columns": 8,
+      "rows": 8,
+      "gap": 60,
+      "anchor": "center"
+    },
+    "members": [
+      {
+        "matchTags": {
+          "tier": "h3"
+        },
+        "orderBy": "index"
+      }
+    ],
+    "kind": "layout"
+  },
+  {
+    "name": "h3-node-0",
+    "tags": {
+      "tier": "h3",
+      "index": 0
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-0"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-1",
+    "tags": {
+      "tier": "h3",
+      "index": 1
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-1"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-2",
+    "tags": {
+      "tier": "h3",
+      "index": 2
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-2"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-3",
+    "tags": {
+      "tier": "h3",
+      "index": 3
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-3"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-4",
+    "tags": {
+      "tier": "h3",
+      "index": 4
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-4"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-5",
+    "tags": {
+      "tier": "h3",
+      "index": 5
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-5"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-6",
+    "tags": {
+      "tier": "h3",
+      "index": 6
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-6"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-7",
+    "tags": {
+      "tier": "h3",
+      "index": 7
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-7"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-8",
+    "tags": {
+      "tier": "h3",
+      "index": 8
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-8"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-9",
+    "tags": {
+      "tier": "h3",
+      "index": 9
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-9"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-10",
+    "tags": {
+      "tier": "h3",
+      "index": 10
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-10"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-11",
+    "tags": {
+      "tier": "h3",
+      "index": 11
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-11"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-12",
+    "tags": {
+      "tier": "h3",
+      "index": 12
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-12"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-13",
+    "tags": {
+      "tier": "h3",
+      "index": 13
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-13"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-14",
+    "tags": {
+      "tier": "h3",
+      "index": 14
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-14"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-15",
+    "tags": {
+      "tier": "h3",
+      "index": 15
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-15"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-16",
+    "tags": {
+      "tier": "h3",
+      "index": 16
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-16"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-17",
+    "tags": {
+      "tier": "h3",
+      "index": 17
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-17"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-18",
+    "tags": {
+      "tier": "h3",
+      "index": 18
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-18"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-19",
+    "tags": {
+      "tier": "h3",
+      "index": 19
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-19"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-20",
+    "tags": {
+      "tier": "h3",
+      "index": 20
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-20"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-21",
+    "tags": {
+      "tier": "h3",
+      "index": 21
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-21"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-22",
+    "tags": {
+      "tier": "h3",
+      "index": 22
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-22"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-23",
+    "tags": {
+      "tier": "h3",
+      "index": 23
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-23"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-24",
+    "tags": {
+      "tier": "h3",
+      "index": 24
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-24"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-25",
+    "tags": {
+      "tier": "h3",
+      "index": 25
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-25"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-26",
+    "tags": {
+      "tier": "h3",
+      "index": 26
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-26"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-27",
+    "tags": {
+      "tier": "h3",
+      "index": 27
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-27"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-28",
+    "tags": {
+      "tier": "h3",
+      "index": 28
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-28"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-29",
+    "tags": {
+      "tier": "h3",
+      "index": 29
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-29"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-30",
+    "tags": {
+      "tier": "h3",
+      "index": 30
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-30"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-31",
+    "tags": {
+      "tier": "h3",
+      "index": 31
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-31"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-32",
+    "tags": {
+      "tier": "h3",
+      "index": 32
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-32"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-33",
+    "tags": {
+      "tier": "h3",
+      "index": 33
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-33"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-34",
+    "tags": {
+      "tier": "h3",
+      "index": 34
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-34"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-35",
+    "tags": {
+      "tier": "h3",
+      "index": 35
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-35"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-36",
+    "tags": {
+      "tier": "h3",
+      "index": 36
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-36"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-37",
+    "tags": {
+      "tier": "h3",
+      "index": 37
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-37"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-38",
+    "tags": {
+      "tier": "h3",
+      "index": 38
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-38"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-39",
+    "tags": {
+      "tier": "h3",
+      "index": 39
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-39"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-40",
+    "tags": {
+      "tier": "h3",
+      "index": 40
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-40"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-41",
+    "tags": {
+      "tier": "h3",
+      "index": 41
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-41"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-42",
+    "tags": {
+      "tier": "h3",
+      "index": 42
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-42"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-43",
+    "tags": {
+      "tier": "h3",
+      "index": 43
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-43"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-44",
+    "tags": {
+      "tier": "h3",
+      "index": 44
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-44"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-45",
+    "tags": {
+      "tier": "h3",
+      "index": 45
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-45"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-46",
+    "tags": {
+      "tier": "h3",
+      "index": 46
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-46"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-47",
+    "tags": {
+      "tier": "h3",
+      "index": 47
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-47"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-48",
+    "tags": {
+      "tier": "h3",
+      "index": 48
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-48"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-49",
+    "tags": {
+      "tier": "h3",
+      "index": 49
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-49"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-50",
+    "tags": {
+      "tier": "h3",
+      "index": 50
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-50"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-51",
+    "tags": {
+      "tier": "h3",
+      "index": 51
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-51"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-52",
+    "tags": {
+      "tier": "h3",
+      "index": 52
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-52"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-53",
+    "tags": {
+      "tier": "h3",
+      "index": 53
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-53"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-54",
+    "tags": {
+      "tier": "h3",
+      "index": 54
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-54"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-55",
+    "tags": {
+      "tier": "h3",
+      "index": 55
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-55"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-56",
+    "tags": {
+      "tier": "h3",
+      "index": 56
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-56"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-57",
+    "tags": {
+      "tier": "h3",
+      "index": 57
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-57"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-58",
+    "tags": {
+      "tier": "h3",
+      "index": 58
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-58"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-59",
+    "tags": {
+      "tier": "h3",
+      "index": 59
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-59"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-60",
+    "tags": {
+      "tier": "h3",
+      "index": 60
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-60"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-61",
+    "tags": {
+      "tier": "h3",
+      "index": 61
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-61"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-62",
+    "tags": {
+      "tier": "h3",
+      "index": 62
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-62"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "h3-node-63",
+    "tags": {
+      "tier": "h3",
+      "index": 63
+    },
+    "spec": {
+      "type": "waypoint",
+      "label": "H-63"
+    },
+    "kind": "node"
+  },
+  {
+    "src": {
+      "matchTags": {
+        "tier": "h3",
+        "index": 0
+      }
+    },
+    "dst": {
+      "matchTags": {
+        "tier": "h3",
+        "index": 63
+      }
+    },
+    "hops": [
+      {
+        "matchTags": {
+          "tier": "h3"
+        },
+        "orderBy": "index"
+      }
+    ],
+    "spec": {
+      "radius": 20
+    },
+    "name": "route-hilbert-8x8",
+    "kind": "route"
+  }
+]

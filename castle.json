@@ -1,0 +1,164 @@
+{
+    "node": [
+        { "name": "tower-nw", "type": "waypoint", "tags": { "structure": "fortress" }, "styles": ["style-tower"] },
+        { "name": "tower-ne", "type": "waypoint", "tags": { "structure": "fortress" }, "styles": ["style-tower"] },
+        { "name": "tower-sw", "type": "waypoint", "tags": { "structure": "fortress" }, "styles": ["style-tower"] },
+        { "name": "tower-se", "type": "waypoint", "tags": { "structure": "fortress" }, "styles": ["style-tower"] },
+        { "name": "gate-l", "type": "waypoint", "styles": ["style-hidden"] },
+        { "name": "gate-r", "type": "waypoint", "styles": ["style-hidden"] },
+        { "name": "keep-hall", "type": "host", "tags": { "rank": "high", "label": "Great Hall" }, "styles": ["style-keep-icon"] },
+        { "name": "keep-throne", "type": "server", "tags": { "rank": "royal", "label": "Throne Room" }, "styles": ["style-throne-icon"] },
+        { "name": "armory", "type": "host", "tags": { "label": "Armory" }, "styles": ["style-room-icon"] },
+        { "name": "barracks", "type": "host", "tags": { "label": "Barracks" }, "styles": ["style-room-icon"] },
+        { "name": "kitchen", "type": "host", "tags": { "label": "Kitchen" }, "styles": ["style-room-icon"] },
+        { "name": "stables", "type": "waypoint", "tags": { "label": "Stables" }, "styles": ["style-stables-icon"] }
+    ],
+    "layout": [
+        {
+            "name": "gatehouse-assembly",
+            "members": ["gate-l", "gate-r"],
+            "spec": { "type": "stack-h", "gap": 100 }
+        },
+        {
+            "name": "royal-keep",
+            "members": ["keep-hall", "keep-throne"],
+            "spec": { "type": "stack-v", "gap": 120, "padding": 60 }
+        },
+        {
+            "name": "fortress-perimeter",
+            "members": [
+                "tower-nw", "barracks", null, "kitchen", "tower-ne",
+                "armory",   null,       null, null,      null,
+                null,       null,       "royal-keep", null, null,
+                "stables",  null,       null, null,      null,
+                "tower-sw", null,       "gatehouse-assembly", null, "tower-se"
+            ],
+            "spec": { "type": "grid", "columns": 5, "gap": 160, "padding": 80 },
+            "pos": { "anchor": "center" }
+        }
+    ],
+    "zone": [
+        {
+            "name": "moat",
+            "layout": "fortress-perimeter",
+            "cells": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+            "styles": ["style-moat"]
+        },
+        {
+            "name": "inner-courtyard",
+            "layout": "fortress-perimeter",
+            "cells": [6, 7, 8, 11, 12, 13, 16, 17, 18],
+            "styles": ["style-courtyard"]
+        },
+        {
+            "name": "barracks-zone",
+            "layout": "fortress-perimeter",
+            "cells": [1],
+            "styles": ["style-room-barracks"]
+        },
+        {
+            "name": "armory-zone",
+            "layout": "fortress-perimeter",
+            "cells": [5],
+            "styles": ["style-room-armory"]
+        },
+        {
+            "name": "kitchen-zone",
+            "layout": "fortress-perimeter",
+            "cells": [3],
+            "styles": ["style-room-kitchen"]
+        },
+        {
+            "name": "stables-zone",
+            "layout": "fortress-perimeter",
+            "cells": [15],
+            "styles": ["style-room-stables"]
+        },
+        {
+            "name": "gate-drawbridge",
+            "layout": "gatehouse-assembly",
+            "cells": [0, 1],
+            "styles": ["style-gate-solid"]
+        }
+    ],
+    "link": [
+        { "src": "tower-nw", "dst": "barracks", "styles": ["style-corridor"] },
+        { "src": "tower-ne", "dst": "kitchen", "styles": ["style-corridor"] },
+        { "src": "barracks", "dst": "royal-keep", "styles": ["style-corridor"] },
+        { "src": "kitchen", "dst": "royal-keep", "styles": ["style-corridor"] },
+        { "src": "armory", "dst": "royal-keep", "styles": ["style-corridor"] },
+        { "src": "stables", "dst": "gatehouse-assembly", "styles": ["style-corridor"] }
+    ],
+    "route": [
+        {
+            "name": "curtain-wall",
+            "src": "tower-nw",
+            "dst": "tower-nw",
+            "hops": ["tower-ne", "tower-se", "tower-sw"],
+            "spec": { "close": true, "radius": 100 },
+            "styles": ["style-wall-path"]
+        }
+    ],
+    "style": [
+        {
+            "id": "style-hidden",
+            "spec": { "props": { "opacity": 0 } }
+        },
+        {
+            "id": "style-tower",
+            "spec": { "props": { "--icon-color": "#37474F", "stroke-width": 6 } }
+        },
+        {
+            "id": "style-keep-icon",
+            "spec": { "props": { "--icon-color": "#546E7A" } }
+        },
+        {
+            "id": "style-throne-icon",
+            "spec": { "props": { "--icon-color": "#FFD54F" } }
+        },
+        {
+            "id": "style-room-icon",
+            "spec": { "props": { "--icon-color": "#78909C" } }
+        },
+        {
+            "id": "style-stables-icon",
+            "spec": { "props": { "--icon-color": "#8D6E63" } }
+        },
+        {
+            "id": "style-moat",
+            "spec": { "props": { "fill": "#0277BD", "fill-opacity": 0.2, "stroke": "#01579B", "stroke-width": 15 } }
+        },
+        {
+            "id": "style-courtyard",
+            "spec": { "props": { "fill": "#B0BEC5", "fill-opacity": 0.8, "stroke": "#455A64", "stroke-width": 2 } }
+        },
+        {
+            "id": "style-room-barracks",
+            "spec": { "props": { "fill": "#7986CB", "fill-opacity": 0.4 } }
+        },
+        {
+            "id": "style-room-armory",
+            "spec": { "props": { "fill": "#9575CD", "fill-opacity": 0.4 } }
+        },
+        {
+            "id": "style-room-kitchen",
+            "spec": { "props": { "fill": "#FF8A65", "fill-opacity": 0.4 } }
+        },
+        {
+            "id": "style-room-stables",
+            "spec": { "props": { "fill": "#A1887F", "fill-opacity": 0.4 } }
+        },
+        {
+            "id": "style-gate-solid",
+            "spec": { "props": { "fill": "#3E2723", "stroke": "#1B110F", "stroke-width": 8 } }
+        },
+        {
+            "id": "style-wall-path",
+            "spec": { "props": { "stroke": "#263238", "stroke-width": 25, "fill": "none", "stroke-linejoin": "round" } }
+        },
+        {
+            "id": "style-corridor",
+            "spec": { "props": { "stroke": "#546E7A", "stroke-width": 4, "stroke-dasharray": "5 5" } }
+        }
+    ]
+}

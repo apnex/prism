@@ -3,36 +3,29 @@ class NodeFactory {
 	constructor(options = {}) {
 		console.log('INIT new { NodeFactory }');
 		this.state = {}
-		this.trigger = {};
-		if(options.trigger) { // set callbacks
+		this.trigger = null;
+		if(typeof options.trigger === 'function') { // set callbacks
 			this.trigger = options.trigger;
 		}
 	}
-	newId() {
-		let dec = Math.round(Math.random() * 16777215); // 000000-FFFFFF
-		let hex = Number(dec).toString(16).padStart(6, '0');
-		return hex;
-        }
 	get() {
 		return Object.values(this.state);
-        }
+    }
 	create(spec, options = {}) {
 		let state = this.state;
-		let id = 'node-' + this.newId();
-		if(options.overrideId) {
-			id = options.overrideId;
-		}
+        // Use Root Identity Engine if available, fallback to provided ID
+		let id = options.overrideId || (this.root && this.root.id ? this.root.id.generate('node') : 'node-' + Math.random().toString(16).slice(2, 8));
+
 		if(!state[id]) { // create if notExist
 			state[id] = {
 				id,
-				"kind"	: 'node',
-				"type"	: spec.type,
-				"pos"	: Object.assign({}, spec.pos),
-				"tags"	: Object.assign({
-					enable: true
-				}, spec.tags)
+                name: spec.name || null,
+				kind: 'node',
+				tags: spec.tags,
+                spec: spec.spec,
+                styles: spec.styles || []
 			};
-			console.log(`[ NODEFACTORY ] Created node ${id} at`, state[id].pos);
+			console.log(`[ NODEFACTORY ] Created node ${id}`);
 			if(this.trigger) {
 				console.log('Trigger CREATE exist for NODE - executing callback');
 				this.trigger(state[id], 'create');
@@ -45,12 +38,15 @@ class NodeFactory {
 	update(id, spec) {
 		let state = this.state;
 		if(state[id]) {
-            if (spec.pos && typeof spec.pos === 'object') {
-                if (spec.pos.x !== undefined) state[id].pos.x = spec.pos.x;
-                if (spec.pos.y !== undefined) state[id].pos.y = spec.pos.y;
-            }
+            if (spec.name) state[id].name = spec.name;
             if (spec.tags && typeof spec.tags === 'object') {
                 state[id].tags = Object.assign(state[id].tags || {}, spec.tags);
+            }
+            if (spec.spec && typeof spec.spec === 'object') {
+                state[id].spec = Object.assign(state[id].spec || {}, spec.spec);
+            }
+            if (spec.styles) {
+                state[id].styles = spec.styles;
             }
 			if (this.trigger) {
 				console.log('Trigger UPDATE exist for NODE - executing callback');
@@ -61,10 +57,6 @@ class NodeFactory {
 	}
 	delete(id) {
 		let state = this.state;
-		/*Object.keys(state[id].links).forEach((link) => {
-			this.deleteLink(link);
-			this.model.entity.link.destroy(linkId);
-		});*/
 		if(this.trigger) {
 			console.log('Trigger DELETE exist for NODE - executing callback');
 			this.trigger(state[id], 'delete');

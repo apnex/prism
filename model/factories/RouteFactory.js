@@ -1,50 +1,39 @@
+// main class
 class RouteFactory {
 	constructor(options = {}) {
 		console.log('INIT new { RouteFactory }');
 		this.state = {}
-		this.trigger = {};
-		this.root = {};
-		if(options.trigger) { // set callbacks
+		this.trigger = null;
+		if(typeof options.trigger === 'function') { // set callbacks
 			this.trigger = options.trigger;
 		}
+		this.root = {};
 	}
-	newId() {
-		let dec = Math.round(Math.random() * 16777215); // 000000-FFFFFF
-		let hex = Number(dec).toString(16).padStart(6, '0');
-		return hex;
-    }
 	get() {
 		return Object.values(this.state);
     }
 	create(spec, options = {}) {
-		let id = 'route-' + this.newId();
-		console.log('Creating new ROUTE in Model: ' + id);
-		if(options.overrideId) {
-			id = options.overrideId;
-		}
-		if(!this.state[id]) {
-			let { src, dst, hops, config } = spec;
-			this.state[id] = {
+		let state = this.state;
+		let id = options.overrideId || (this.root && this.root.id ? this.root.id.generate('route') : 'route-' + Math.random().toString(16).slice(2, 8));
+
+		if(!state[id]) { // create if notExist
+			let { src, dst, hops, spec: routeSpec, config } = spec;
+			state[id] = {
 				id,
+                name: spec.name || null,
 				"kind"	: 'route',
 				"src"	: src,
 				"dst"	: dst,
 				"hops"	: hops || [],
-				"config" : Object.assign({
-					radius: 40,
-					close: false,
-					debug: false
-				}, config),
-				"tags"	: Object.assign({
-					enable: true
-				}, spec.tags)
+				"spec" : routeSpec || config || {},
+				"tags"	: spec.tags,
+				"styles": spec.styles || []
 			};
-
 			if(this.trigger) {
 				this.trigger(this.state[id], 'create');
 			}
-			return id;
 		}
+		return id;
 	}
 	delete(id) {
 		if(this.state[id]) {
@@ -58,13 +47,15 @@ class RouteFactory {
 	update(id, spec) {
 		let state = this.state;
 		if(state[id]) {
+            if (spec.name) state[id].name = spec.name;
 			if (spec.src) state[id].src = spec.src;
 			if (spec.dst) state[id].dst = spec.dst;
 			if (spec.hops) state[id].hops = spec.hops;
-			if (spec.config) state[id].config = Object.assign(state[id].config || {}, spec.config);
+			if (spec.spec) state[id].spec = Object.assign(state[id].spec || {}, spec.spec);
 			if (spec.tags && typeof spec.tags === 'object') {
 				state[id].tags = Object.assign(state[id].tags || {}, spec.tags);
 			}
+			if (spec.styles) state[id].styles = spec.styles;
 			if (this.trigger) {
 				this.trigger(state[id], 'update');
 			}

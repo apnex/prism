@@ -3,37 +3,29 @@ class ZoneFactory {
 	constructor(options = {}) {
 		console.log('INIT new { ZoneFactory }');
 		this.state = {}
-		this.trigger = {};
-		if(options.trigger) { // set callbacks
+		this.trigger = null;
+		if(typeof options.trigger === 'function') { // set callbacks
 			this.trigger = options.trigger;
 		}
 	}
-	newId() {
-		let dec = Math.round(Math.random() * 16777215); // 000000-FFFFFF
-		let hex = Number(dec).toString(16).padStart(6, '0');
-		return hex;
-        }
 	get() {
 		return Object.values(this.state);
-        }
+    }
 	create(spec, options = {}) {
 		let state = this.state;
-		let id = 'zone-' + this.newId();
-		if(options.overrideId) {
-			id = options.overrideId;
-		}
+		let id = options.overrideId || (this.root && this.root.id ? this.root.id.generate('zone') : 'zone-' + Math.random().toString(16).slice(2, 8));
+
 		if(!state[id]) { // create if-not-exist
-			state[id] = Object.assign({
+			state[id] = {
 				id,
+                name: spec.name || null,
 				'kind'	: 'zone',
-				'type'	: 'panel',
-				'class'	: spec.class,
-				'pos1'	: spec.pos1,
-				'pos2'	: spec.pos2,
-				"tags"	: Object.assign({
-					enable: true
-				}, spec.tags)
-			}, spec);
+                'layout' : spec.layout,
+                'cells' : spec.cells || [],
+				"tags"	 : spec.tags,
+                "spec": spec.spec,
+                "styles": spec.styles || []
+			};
 			console.log('Creating new zone in Model: ' + id);
 			if(this.trigger) {
 				console.log('Trigger CREATE exist for ZONE - executing callback');
@@ -47,19 +39,16 @@ class ZoneFactory {
 	update(id, spec) {
 		let state = this.state;
 		if(state[id]) {
-			if (spec.pos1 && typeof spec.pos1 === 'object') {
-				if (spec.pos1.x !== undefined) state[id].pos1.x = spec.pos1.x;
-				if (spec.pos1.y !== undefined) state[id].pos1.y = spec.pos1.y;
-			}
-			if (spec.pos2 && typeof spec.pos2 === 'object') {
-				if (spec.pos2.x !== undefined) state[id].pos2.x = spec.pos2.x;
-				if (spec.pos2.y !== undefined) state[id].pos2.y = spec.pos2.y;
-			}
+            if (spec.name) state[id].name = spec.name;
 			if (spec.tags && typeof spec.tags === 'object') {
 				state[id].tags = Object.assign(state[id].tags || {}, spec.tags);
 			}
-			if (spec.type) state[id].type = spec.type;
-			if (spec.class) state[id].class = spec.class;
+            if (spec.spec && typeof spec.spec === 'object') {
+                state[id].spec = Object.assign(state[id].spec || {}, spec.spec);
+            }
+            if (spec.layout) state[id].layout = spec.layout;
+            if (spec.cells) state[id].cells = spec.cells;
+            if (spec.styles) state[id].styles = spec.styles;
 			
 			if(this.trigger) {
 				console.log('Trigger UPDATE exist for ZONE - executing callback');
@@ -70,10 +59,6 @@ class ZoneFactory {
 	}
 	delete(id) {
 		let state = this.state;
-		/*Object.keys(state[id].links).forEach((link) => {
-			this.deleteLink(link);
-			this.model.entity.link.destroy(linkId);
-		});*/
 		if(this.trigger) {
 			console.log('Trigger DELETE exist for ZONE - executing callback');
 			this.trigger(state[id], 'delete');

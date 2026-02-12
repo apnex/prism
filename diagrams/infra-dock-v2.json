@@ -1,0 +1,73 @@
+[
+  {
+    "kind": "node",
+    "name": "infra-01",
+    "type": "server"
+  },
+  {
+    "kind": "node",
+    "name": "infra-02",
+    "type": "firewall"
+  },
+  {
+    "kind": "node",
+    "name": "infra-03",
+    "type": "host"
+  },
+  {
+    "kind": "node",
+    "name": "infra-04",
+    "type": "loadbalancer"
+  },
+  {
+    "kind": "node",
+    "name": "infra-05",
+    "type": "vxlan"
+  },
+  {
+    "kind": "node",
+    "name": "infra-06",
+    "type": "router"
+  },
+  {
+    "kind": "layout",
+    "name": "dock-layout",
+    "pos": {
+      "anchor": "top",
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "spec": {
+      "type": "grid",
+      "columns": 6,
+      "gap": 60,
+      "align": "center"
+    },
+    "members": [
+      "infra-01",
+      "infra-02",
+      "infra-03",
+      "infra-04",
+      "infra-05",
+      "infra-06"
+    ]
+  },
+  {
+    "kind": "zone",
+    "name": "dock-panel",
+    "layout": "dock-layout",
+    "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "spec": {
+      "padding": 10
+    }
+  }
+]

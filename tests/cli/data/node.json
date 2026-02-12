@@ -1,0 +1,6 @@
+{
+    "kind": "node",
+    "name": "test-node-1",
+    "type": "host",
+    "tags": { "env": "prod" }
+}

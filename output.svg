@@ -1,0 +1,225 @@
+<svg id="container" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style id="style-global">
+
+.canvas-bg {
+	background-color: var(--background);
+	fill: var(--background);
+}
+text {
+	pointer-events: none;
+}
+.hollow {
+	fill: var(--fill, var(--background));
+	stroke: var(--icon-color, var(--icon));
+}
+.solid {
+	fill: var(--icon-color, var(--icon));
+	stroke: var(--icon-color, var(--icon));
+}
+.outline {
+	fill: var(--fill, var(--background));
+	fill-opacity: var(--outer-fill-opacity, 1);
+	stroke: var(--icon-color, var(--outer));
+}
+.handle-debug {
+	fill: var(--background);
+	stroke: #d84315;
+	stroke-width: 2;
+	opacity: 1;
+}
+.anchor-l1 {
+	fill: var(--anchorL1);
+}
+.zone {
+	rx: 5px;
+}
+.group {
+	rx: 5px;
+}
+
+
+:root {
+	--background: #101010;
+	--fill: #101010;
+	--icon: #aed581;
+	--link-color: #ff7043;
+	--kinetic-speed: 400ms;
+	--canvas: #101010;
+	--grid: #424242;
+	--gridline: #c5cae9;
+	--anchor: #424242;
+	--anchorL1: #5c6bc0;
+	--anchorL2: #66bb6a;
+	--anchorL3: #ffa726;
+	--link: #ff7043;
+	--zone: #c5cae9;
+	--zoneActive: #aed581;
+	--zoneDelete: #e57373;
+	--group: #ffa726;
+	--panel: #424242;
+	--text: #ffffff;
+	--error: #e57373;
+	--warn: #fff176;
+	--info: #4fc3f7;
+	--success: #aed581;
+}
+.node {
+	fill: none;
+}
+.link {
+	fill: none;
+	stroke: var(--link-color);
+	stroke-width: 10;
+}
+.route {
+	fill: none;
+	stroke: var(--link-color);
+	stroke-width: 10;
+}
+.waypoint {
+	fill: none;
+	stroke: var(--icon);
+	stroke-dasharray: 2 2;
+}
+.zone {
+	stroke: var(--zone);
+	stroke-width: 3;
+	fill: var(--zone);
+	fill-opacity: 0.3;
+}
+.group {
+	stroke: var(--group);
+	stroke-width: 2;
+	fill: none;
+	stroke-dasharray: 4 4;
+}
+.label {
+	fill: #ffffff;
+	stroke: #000000;
+	stroke-width: 0.3px;
+	font-size: 12px;
+	text-anchor: middle;
+	font-family: monospace;
+}
+.cell {
+	fill: var(--anchor);
+	stroke: none;
+	opacity: 0.5;
+}
+.anchor-l0 {
+	fill: var(--anchor);
+}
+.anchor-l1 {
+	fill: var(--anchorL1);
+}
+.anchor-l2 {
+	fill: var(--anchorL2);
+}
+.anchor-l3 {
+	fill: var(--anchorL3);
+}
+.status-occupied {
+	opacity: 0.5;
+}
+.status-empty {
+	opacity: 0.5;
+}
+.layout {
+	fill: none;
+	stroke: none;
+}
+.l3-style-6d6fcabd {
+	icon-color: #aed581;
+}
+</style>
+<defs id="defs">
+<g id="host"><circle r="21" class="hollow" stroke-width="2"></circle><g transform="scale(0.3)"><path class="hollow" stroke-width="7" d="M-35 -38 L34 -38 Q38 -38 38 -35 L38 14 Q38 17 34 17 L10 17 Q7 17 7 20 L7 24 Q7 27 10 27 L34 27 Q38 27 38 30 L38 34 Q38 38 34 38 L-35 38 Q-38 38 -38 34 L-38 30 Q-38 27 -35 27 L-11 27 Q-8 27 -8 24 L-8 20 Q-8 17 -11 17 L-35 17 Q-38 17 -38 14 L-38 -35 Q-38 -38 -35 -38 Z"></path></g></g><g id="router"><circle r="21" class="hollow" stroke-width="2"></circle><g transform="scale(0.3)"><ellipse rx="35" ry="10" class="hollow" transform="rotate(45 0 0)" stroke-width="5"></ellipse><ellipse rx="35" ry="10" class="hollow" transform="rotate(-45 0 0)" stroke-width="5"></ellipse><path class="solid" d="M-4 0 L-4 -36 Q-4 -38 -6 -38 L-10 -38 Q-12 -38 -11 -40 L-1 -52 Q0 -53 1 -52 L11 -40 Q12 -38 10 -38 L6 -38 Q4 -38 4 -36 L4 0 Q4 2 2 2 L-2 2 Q-4 2 -4 0 Z"></path><path class="solid" d="M4 0 L4 36 Q4 38 6 38 L10 38 Q12 38 11 40 L1 52 Q0 53 -1 52 L-11 40 Q-12 38 -10 38 L-6 38 Q-4 38 -4 36 L-4 0 Q-4 -2 -2 -2 L2 -2 Q4 -2 4 0 Z"></path><path class="solid" d="M0 4 L36 4 Q38 4 38 6 L38 10 Q38 12 40 11 L52 1 Q53 0 52 -1 L40 -11 Q38 -12 38 -10 L38 -6 Q38 -4 36 -4 L0 -4 Q-2 -4 -2 -2 L-2 2 Q-2 4 0 4 Z"></path><path class="solid" d="M0 -4 L-36 -4 Q-38 -4 -38 -6 L-38 -10 Q-38 -12 -40 -11 L-52 -1 Q-53 0 -52 1 L-40 11 Q-38 12 -38 10 L-38 6 Q-38 4 -36 4 L0 4 Q2 4 2 2 L2 -2 Q2 -4 0 -4 Z"></path><circle r="15" class="hollow" stroke-width="5"></circle></g></g><g id="server"><circle r="21" class="hollow" stroke-width="2"></circle><g transform="scale(0.3)"><rect x="-24" y="-24" width="48" height="48" rx="4" class="hollow" stroke-width="7"></rect><rect x="-12" y="-12" width="24" height="24" rx="4" class="solid" stroke-width="0.2"></rect><line x1="24" y1="-12" x2="37" y2="-12" class="hollow" stroke-width="7"></line><line x1="24" y1="0" x2="37" y2="0" class="hollow" stroke-width="7"></line><line x1="24" y1="12" x2="37" y2="12" class="hollow" stroke-width="7"></line><line x1="-37" y1="-12" x2="-24" y2="-12" class="hollow" stroke-width="7"></line><line x1="-37" y1="0" x2="-24" y2="0" class="hollow" stroke-width="7"></line><line x1="-37" y1="12" x2="-24" y2="12" class="hollow" stroke-width="7"></line><line x1="-12" y1="24" x2="-12" y2="37" class="hollow" stroke-width="7"></line><line x1="0" y1="24" x2="0" y2="37" class="hollow" stroke-width="7"></line><line x1="12" y1="24" x2="12" y2="37" class="hollow" stroke-width="7"></line><line x1="-12" y1="-37" x2="-12" y2="-24" class="hollow" stroke-width="7"></line><line x1="0" y1="-37" x2="0" y2="-24" class="hollow" stroke-width="7"></line><line x1="12" y1="-37" x2="12" y2="-24" class="hollow" stroke-width="7"></line></g></g><g id="loadbalancer"><circle r="21" class="hollow" stroke-width="2"></circle><g transform="scale(0.3)"><line x1="-40" y1="0" x2="0" y2="0" class="hollow" stroke-width="10"></line><circle r="10" cx="-40" cy="0" class="solid" stroke-width="0.2"></circle><path class="solid" transform="rotate(-45 0 0)" d="M0 -4 L36 -4 Q38 -4 38 -6 L38 -10 Q38 -12 40 -11 L52 -1 Q53 0 52 1 L40 11 Q38 12 38 10 L38 6 Q38 4 36 4 L0 4 Q-2 4 -2 2 L-2 -2 Q-2 -4 0 -4 Z"></path><path class="solid" d="M0 -4 L36 -4 Q38 -4 38 -6 L38 -10 Q38 -12 40 -11 L52 -1 Q53 0 52 1 L40 11 Q38 12 38 10 L38 6 Q38 4 36 4 L0 4 Q-2 4 -2 2 L-2 -2 Q-2 -4 0 -4 Z"></path><path class="solid" transform="rotate(45 0 0)" d="M0 -4 L36 -4 Q38 -4 38 -6 L38 -10 Q38 -12 40 -11 L52 -1 Q53 0 52 1 L40 11 Q38 12 38 10 L38 6 Q38 4 36 4 L0 4 Q-2 4 -2 2 L-2 -2 Q-2 -4 0 -4 Z"></path><circle r="15" class="hollow" stroke-width="5"></circle></g></g><g id="firewall"><circle r="21" class="hollow" stroke-width="2"></circle><g transform="scale(0.3)"><rect x="-45" y="-35" width="20" height="20" rx="4" class="solid" stroke-width="0.2"></rect><rect x="-20" y="-35" width="40" height="20" rx="4" class="solid" stroke-width="0.2"></rect><rect x="25" y="-35" width="20" height="20" rx="4" class="solid" stroke-width="0.2"></rect><rect x="-45" y="-10" width="42" height="20" rx="4" class="solid" stroke-width="0.2"></rect><rect x="3" y="-10" width="42" height="20" rx="4" class="solid" stroke-width="0.2"></rect><rect x="-45" y="15" width="20" height="20" rx="4" class="solid" stroke-width="0.2"></rect><rect x="-20" y="15" width="40" height="20" rx="4" class="solid" stroke-width="0.2"></rect><rect x="25" y="15" width="20" height="20" rx="4" class="solid" stroke-width="0.2"></rect></g></g><g id="vxlan"><circle r="21" class="hollow" stroke-width="2"></circle><g transform="scale(0.3)"><path class="solid" d="M-10 -20 L26 -20 Q28 -20 28 -18 L28 -14 Q28 -12 30 -13 L42 -23 Q43 -24 42 -25 L30 -35 Q28 -36 28 -34 L28 -30 Q28 -28 26 -28 L-10 -28 Q-12 -28 -12 -26 L-12 -22 Q-12 -20 -10 -20 Z"></path><path class="solid" d="M-10 12 L26 12 Q28 12 28 14 L28 18 Q28 20 30 19 L42 9 Q43 8 42 7 L30 -3 Q28 -4 28 -2 L28 2 Q28 4 26 4 L-10 4 Q-12 4 -12 6 L-12 10 Q-12 12 -10 12 Z"></path><path class="solid" d="M10 -4 L-26 -4 Q-28 -4 -28 -2 L-28 2 Q-28 4 -30 3 L-42 -7 Q-43 -8 -42 -9 L-30 -19 Q-28 -20 -28 -18 L-28 -14 Q-28 -12 -26 -12 L10 -12 Q12 -12 12 -10 L12 -6 Q12 -4 10 -4 Z"></path><path class="solid" d="M10 28 L-26 28 Q-28 28 -28 30 L-28 34 Q-28 36 -30 35 L-42 25 Q-43 24 -42 23 L-30 13 Q-28 12 -28 14 L-28 18 Q-28 20 -26 20 L10 20 Q12 20 12 22 L12 26 Q12 28 10 28 Z"></path></g></g><g id="waypoint"><circle r="21" class="waypoint" stroke-width="2"></circle><g transform="scale(0.3)"><circle r="2" class="solid" opacity="0.2"></circle></g></g>
+</defs>
+<rect id="canvas" width="100%" height="100%" fill="#1a1a1a" />
+<g id="layouts">
+<circle id="hilbert-layout-c0" class="cell anchor-l0 status-occupied" cx="780" cy="360" r="5" />
+<circle id="hilbert-layout-c1" class="cell anchor-l0 status-occupied" cx="900" cy="360" r="5" />
+<circle id="hilbert-layout-c2" class="cell anchor-l0 status-occupied" cx="1020" cy="360" r="5" />
+<circle id="hilbert-layout-c3" class="cell anchor-l0 status-occupied" cx="1140" cy="360" r="5" />
+<circle id="hilbert-layout-c4" class="cell anchor-l0 status-occupied" cx="780" cy="480" r="5" />
+<circle id="hilbert-layout-c5" class="cell anchor-l0 status-occupied" cx="900" cy="480" r="5" />
+<circle id="hilbert-layout-c6" class="cell anchor-l0 status-occupied" cx="1020" cy="480" r="5" />
+<circle id="hilbert-layout-c7" class="cell anchor-l0 status-occupied" cx="1140" cy="480" r="5" />
+<circle id="hilbert-layout-c8" class="cell anchor-l0 status-occupied" cx="780" cy="600" r="5" />
+<circle id="hilbert-layout-c9" class="cell anchor-l0 status-occupied" cx="900" cy="600" r="5" />
+<circle id="hilbert-layout-c10" class="cell anchor-l0 status-occupied" cx="1020" cy="600" r="5" />
+<circle id="hilbert-layout-c11" class="cell anchor-l0 status-occupied" cx="1140" cy="600" r="5" />
+<circle id="hilbert-layout-c12" class="cell anchor-l0 status-occupied" cx="780" cy="720" r="5" />
+<circle id="hilbert-layout-c13" class="cell anchor-l0 status-occupied" cx="900" cy="720" r="5" />
+<circle id="hilbert-layout-c14" class="cell anchor-l0 status-occupied" cx="1020" cy="720" r="5" />
+<circle id="hilbert-layout-c15" class="cell anchor-l0 status-occupied" cx="1140" cy="720" r="5" />
+</g>
+<g id="zones">
+</g>
+<g id="groups">
+</g>
+<g id="links">
+</g>
+<g id="nodes">
+<g id="h0" transform="translate(780, 360)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h0-label" x="0" y="35" class="label">h0</text>
+</g>
+<g id="h1" transform="translate(900, 360)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h1-label" x="0" y="35" class="label">h1</text>
+</g>
+<g id="h2" transform="translate(1020, 360)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h2-label" x="0" y="35" class="label">h2</text>
+</g>
+<g id="h3" transform="translate(1140, 360)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h3-label" x="0" y="35" class="label">h3</text>
+</g>
+<g id="h4" transform="translate(780, 480)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h4-label" x="0" y="35" class="label">h4</text>
+</g>
+<g id="h6" transform="translate(1020, 480)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h6-label" x="0" y="35" class="label">h6</text>
+</g>
+<g id="h7" transform="translate(1140, 480)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h7-label" x="0" y="35" class="label">h7</text>
+</g>
+<g id="h8" transform="translate(780, 600)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h8-label" x="0" y="35" class="label">h8</text>
+</g>
+<g id="h9" transform="translate(900, 600)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h9-label" x="0" y="35" class="label">h9</text>
+</g>
+<g id="h10" transform="translate(1020, 600)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h10-label" x="0" y="35" class="label">h10</text>
+</g>
+<g id="h11" transform="translate(1140, 600)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h11-label" x="0" y="35" class="label">h11</text>
+</g>
+<g id="h12" transform="translate(780, 720)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h12-label" x="0" y="35" class="label">h12</text>
+</g>
+<g id="h13" transform="translate(900, 720)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h13-label" x="0" y="35" class="label">h13</text>
+</g>
+<g id="h14" transform="translate(1020, 720)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h14-label" x="0" y="35" class="label">h14</text>
+</g>
+<g id="h15" transform="translate(1140, 720)" class="node waypoint style-node-default l3-style-6d6fcabd">
+<use xlink:href="#waypoint" x="0" y="0" />
+<text id="h15-label" x="0" y="35" class="label">h15</text>
+</g>
+</g>
+</svg>

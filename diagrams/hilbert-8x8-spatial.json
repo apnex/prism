@@ -1,0 +1,747 @@
+[
+  {
+    "name": "wp-00",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 0,
+      "label": "wp-00"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-01",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 1,
+      "label": "wp-01"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-02",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 2,
+      "label": "wp-02"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-03",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 3,
+      "label": "wp-03"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-04",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 4,
+      "label": "wp-04"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-05",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 5,
+      "label": "wp-05"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-06",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 6,
+      "label": "wp-06"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-07",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 7,
+      "label": "wp-07"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-08",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 8,
+      "label": "wp-08"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-09",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 9,
+      "label": "wp-09"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-10",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 10,
+      "label": "wp-10"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-11",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 11,
+      "label": "wp-11"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-12",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 12,
+      "label": "wp-12"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-13",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 13,
+      "label": "wp-13"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-14",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 14,
+      "label": "wp-14"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-15",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 15,
+      "label": "wp-15"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-16",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 16,
+      "label": "wp-16"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-17",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 17,
+      "label": "wp-17"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-18",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 18,
+      "label": "wp-18"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-19",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 19,
+      "label": "wp-19"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-20",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 20,
+      "label": "wp-20"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-21",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 21,
+      "label": "wp-21"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-22",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 22,
+      "label": "wp-22"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-23",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 23,
+      "label": "wp-23"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-24",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 24,
+      "label": "wp-24"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-25",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 25,
+      "label": "wp-25"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-26",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 26,
+      "label": "wp-26"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-27",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 27,
+      "label": "wp-27"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-28",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 28,
+      "label": "wp-28"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-29",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 29,
+      "label": "wp-29"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-30",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 30,
+      "label": "wp-30"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-31",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 31,
+      "label": "wp-31"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-32",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 32,
+      "label": "wp-32"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-33",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 33,
+      "label": "wp-33"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-34",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 34,
+      "label": "wp-34"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-35",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 35,
+      "label": "wp-35"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-36",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 36,
+      "label": "wp-36"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-37",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 37,
+      "label": "wp-37"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-38",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 38,
+      "label": "wp-38"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-39",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 39,
+      "label": "wp-39"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-40",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 40,
+      "label": "wp-40"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-41",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 41,
+      "label": "wp-41"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-42",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 42,
+      "label": "wp-42"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-43",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 43,
+      "label": "wp-43"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-44",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 44,
+      "label": "wp-44"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-45",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 45,
+      "label": "wp-45"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-46",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 46,
+      "label": "wp-46"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-47",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 47,
+      "label": "wp-47"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-48",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 48,
+      "label": "wp-48"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-49",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 49,
+      "label": "wp-49"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-50",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 50,
+      "label": "wp-50"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-51",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 51,
+      "label": "wp-51"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-52",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 52,
+      "label": "wp-52"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-53",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 53,
+      "label": "wp-53"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-54",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 54,
+      "label": "wp-54"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-55",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 55,
+      "label": "wp-55"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-56",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 56,
+      "label": "wp-56"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-57",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 57,
+      "label": "wp-57"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-58",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 58,
+      "label": "wp-58"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-59",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 59,
+      "label": "wp-59"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-60",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 60,
+      "label": "wp-60"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-61",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 61,
+      "label": "wp-61"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-62",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 62,
+      "label": "wp-62"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "wp-63",
+    "type": "waypoint",
+    "tags": {
+      "curve": "hilbert",
+      "seq": 63,
+      "label": "wp-63"
+    },
+    "kind": "node"
+  },
+  {
+    "name": "hilbert-grid",
+    "pos": {
+      "anchor": "top",
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "spec": {
+      "type": "grid",
+      "columns": 8,
+      "gap": 60,
+      "align": "center"
+    },
+    "members": [
+      "wp-00",
+      "wp-03",
+      "wp-04",
+      "wp-05",
+      "wp-58",
+      "wp-59",
+      "wp-60",
+      "wp-63",
+      "wp-01",
+      "wp-02",
+      "wp-07",
+      "wp-06",
+      "wp-57",
+      "wp-56",
+      "wp-61",
+      "wp-62",
+      "wp-14",
+      "wp-13",
+      "wp-08",
+      "wp-09",
+      "wp-54",
+      "wp-55",
+      "wp-50",
+      "wp-49",
+      "wp-15",
+      "wp-12",
+      "wp-11",
+      "wp-10",
+      "wp-53",
+      "wp-52",
+      "wp-51",
+      "wp-48",
+      "wp-16",
+      "wp-17",
+      "wp-30",
+      "wp-31",
+      "wp-32",
+      "wp-33",
+      "wp-46",
+      "wp-47",
+      "wp-19",
+      "wp-18",
+      "wp-29",
+      "wp-28",
+      "wp-35",
+      "wp-34",
+      "wp-45",
+      "wp-44",
+      "wp-20",
+      "wp-23",
+      "wp-24",
+      "wp-27",
+      "wp-36",
+      "wp-39",
+      "wp-40",
+      "wp-43",
+      "wp-21",
+      "wp-22",
+      "wp-25",
+      "wp-26",
+      "wp-37",
+      "wp-38",
+      "wp-41",
+      "wp-42"
+    ],
+    "kind": "layout"
+  },
+  {
+    "name": "main-curve",
+    "src": "wp-00",
+    "dst": "wp-63",
+    "hops": [
+      {
+        "matchTags": {
+          "curve": "hilbert"
+        },
+        "orderBy": "seq",
+        "direction": "asc"
+      }
+    ],
+    "spec": {
+      "radius": 15,
+      "debug": false
+    },
+    "tags": {
+      "color": "#aed581"
+    },
+    "kind": "route"
+  }
+]
